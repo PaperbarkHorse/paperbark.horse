@@ -12,39 +12,41 @@ let { title } = Astro.props;
 ---
 
 <Skeleton {title} bodyClass="background-carpet">
-    <Fragment slot="head"><slot name="head" /></Fragment>
+    <Fragment slot="head">
+        <slot name="head" />
+    </Fragment>
 
     <a href="#main" class="skip-to-main">
         <StickyNote>Skip to main content</StickyNote>
     </a>
 
     <MobileNavigation>
-        <NavBlock>
-            <slot name="navigation" />
-        </NavBlock>
-        {
-            Astro.slots.has("contents") && (
-                <NavBlock>
-                    <slot name="contents" />
-                </NavBlock>
-            )
-        }
+        {Astro.slots.has("navigation") && (
+            <NavBlock>
+                <slot name="navigation" />
+            </NavBlock>
+        )}
+        {Astro.slots.has("contents") && (
+            <NavBlock>
+                <slot name="contents" />
+            </NavBlock>
+        )}
     </MobileNavigation>
 
     <div class="page-container">
         <slot name="header" />
         <div class="page-layout">
             <div class="navigation">
-                <NavBlock>
-                    <slot name="navigation" />
-                </NavBlock>
-                {
-                    Astro.slots.has("contents") && (
-                        <NavBlock>
-                            <slot name="contents" />
-                        </NavBlock>
-                    )
-                }
+                {Astro.slots.has("navigation") && (
+                    <NavBlock>
+                        <slot name="navigation" />
+                    </NavBlock>
+                )}
+                {Astro.slots.has("contents") && (
+                    <NavBlock>
+                        <slot name="contents" />
+                    </NavBlock>
+                )}
             </div>
             <main class="main" id="main" tabindex="-1">
                 <slot name="main" />
