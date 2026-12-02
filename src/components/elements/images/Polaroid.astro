@@ -11,7 +11,7 @@ const { src, alt = "", width, dynamic = false, angle = "0deg" } = Astro.props;
 ---
 
 <div class:list={["polaroid", { dynamic }]} style={{ "--polaroid-width": width, "--polaroid-angle": angle }}>
-    {src ? <img {src} {alt} /> : <slot />}
+    {src ? <img {src} {alt} draggable="false" /> : <slot />}
 </div>
 
 <style is:global lang="scss">
@@ -47,6 +47,8 @@ const { src, alt = "", width, dynamic = false, angle = "0deg" } = Astro.props;
             width: 100%;
             aspect-ratio: 1 / 1;
             object-fit: cover;
+
+            user-select: none;
         }
     }
 </style>

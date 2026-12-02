@@ -1,0 +1,582 @@
+---
+import Paper from "$components/containers/Paper.astro";
+import PaperTitle from "$components/elements/text/PaperTitle.astro";
+import NavSection from "$components/navigation/NavSection.astro";
+import NavItem from "$components/navigation/NavItem.astro";
+import ContentPage from "$layouts/ContentPage.astro";
+import ArrowButton from "$components/elements/buttons/ArrowButton.astro";
+import Flow from "$components/elements/text/Flow.astro";
+import Reactions from "$components/elements/Reactions.astro";
+import Polaroid from "$components/elements/images/Polaroid.astro";
+import TrackListEntry from "./_TrackListEntry.astro";
+import Hyperlink from "$components/elements/text/Hyperlink.astro";
+---
+
+<ContentPage title="2026 Mixtape">
+    <Fragment slot="head">
+        <meta property="og:title" content="2026 Mixtape" />
+        <!-- TODO -->
+        <meta property="og:description" content="" />
+        <meta
+            property="og:image"
+            content={new URL("/images/playlists/2026-mixtape/cover-a-side.jpg", Astro.url)}
+        />
+        <meta property="og:url" content={Astro.url} />
+        <meta property="og:type" content="music.playlist" />
+        <meta property="music:creator" content={new URL("/", Astro.url)} />
+    </Fragment>
+
+    <Fragment slot="navigation">
+        <NavSection name="Navigation">
+            <NavItem name="Home" href="/" />
+            <NavItem name="Playlists" href="/playlists" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="contents">
+        <NavSection name="On This Page">
+            <NavItem name="2026 Mixtape" href="#2026-mixtape" />
+            <NavItem name="Side A" href="#side-a" />
+            <NavItem name="Side B" href="#side-b" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="main">
+        <Paper>
+            <PaperTitle el="h1" title="2026 Mixtape" />
+        </Paper>
+
+        <Paper>
+            <div class="dedication">
+                <h2 class="title">Dedications</h2>
+                <Flow>
+                    <p>
+                        This mixtape is dedicated to all of my friends - the wonderful people I've met, those
+                        who we lost along the way, and everyone else who's been with me for the whole ride.
+                    </p>
+                    <p>
+                        I am forever grateful for the love, kindness, and support they give me, and the
+                        amazing memories we've all made together. I wouldn't be the person I am today without
+                        every single one of them.
+                    </p>
+                    <p>
+                        <b>&ndash; Paperbark &hearts;</b>
+                    </p>
+                </Flow>
+            </div>
+        </Paper>
+
+        <Paper>
+            <Flow>
+                <div class="in-loving-memory">
+                    <h2 id="in-loving-memory" class="title">
+                        In Loving Memory
+                    </h2>
+                    <div class="image">
+                        <Polaroid src="/images/playlists/2026-mixtape/rosie.jpg" angle="-4deg" />
+                    </div>
+                    <p class="name">Rosie</p>
+                    <p class="date">2012 - 2025</p>
+                </div>
+            </Flow>
+        </Paper>
+
+        <Paper>
+            <PaperTitle el="h2" title="Side A" />
+            <Flow>
+                <div class="info">
+                    <img src="/images/playlists/2026-mixtape/cover-a-side.jpg" alt="" class="cover-image" />
+                    <div class="details">
+                        <table>
+                            <tr>
+                                <th>Tracks</th>
+                                <td>24</td>
+                            </tr>
+                            <tr>
+                                <th>Duration</th>
+                                <td>1hr 35mins</td>
+                            </tr>
+                            <tr>
+                                <th>Created</th>
+                                <td>
+                                    <!-- TODO -->
+                                    <time datetime="2026-12-31">31 December 2026</time>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="links">
+                            <ArrowButton
+                                href="https://www.youtube.com/playlist?list=PLc34GDEyJpVQ"
+                                direction="none"
+                            >
+                                Listen on YouTube
+                            </ArrowButton>
+                        </div>
+                        <!-- TODO -->
+                        <Reactions iid="" />
+                    </div>
+                </div>
+
+                <div class="track-list">
+                    <TrackListEntry
+                        number={1}
+                        title="Into The Fray (Always)"
+                        artist="John Kenza & 4EverfreeBrony"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            From the very start of the year I knew I wanted to open the mixtape with this
+                            song.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={2}
+                        title="Up All Night"
+                        artist="Meltt"
+                        cover="/images/playlists/2026-mixtape/covers/up-all-night.jpg"
+                    />
+                    <TrackListEntry
+                        number={3}
+                        title="Bart Trip"
+                        artist="Vylet Pony"
+                        cover="/images/playlists/2026-mixtape/covers/bart-trip.jpg"
+                    />
+                    <TrackListEntry
+                        number={4}
+                        title="Beautiful in French (feat. Canto Acrylic)"
+                        artist="SpinScissor"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    />
+                    <TrackListEntry
+                        number={5}
+                        title="Dance Alone"
+                        artist="Skron & UplandNine"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            This part of the mixtape (tracks 5 to 11) are all about the rocky period I went
+                            through at the end of 2025 and the first quarter of 2026.
+                        </p>
+                        <p>
+                            I went through a lot of changes towards the end of 2025 and spent a lot of time
+                            working out who I was, and part of that was realising the person I thought I'd
+                            spend the rest of my life with was treating me really badly and dragging me down.
+                        </p>
+                        <p>
+                            There was an initial month or so where I started being more independent again,
+                            reaching out to new friends and trying to rekindle the friendships I was losing my
+                            grip on. My partner and I gradually grew further and further apart, quietly at
+                            first, but eventually it was clear to me what was happening.
+                        </p>
+                        <p>
+                            This song represents a lot of those feelings with drifting apart, having one final
+                            "hurrah" towards the end, then everything finally breaking down - leading into the
+                            rest of the mixtape.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={6}
+                        title="Emoji"
+                        artist="Pegboard Nerds"
+                        cover="/images/playlists/2026-mixtape/covers/emoji.jpg"
+                    >
+                        <p>
+                            A song from a while ago but one that became relevant to me again this year. I
+                            rediscovered it while playing osu! with a few friends, something we hadn't done
+                            properly together in quite a few years.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={7}
+                        title="My Fault (feat. Koa)"
+                        artist="Soren Ember"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={8}
+                        title="Lay Down (Nowhere To Fly) [feat. Feather]"
+                        artist="replacer"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            "Lay Down" is my favourite song of this year. Replacer is already one of my
+                            favourite artists as is, but Feather's incredible vocals on this one brings it
+                            over and above for me.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={9}
+                        title="Opal Rain (feat. theoneGalen)"
+                        artist="Jensen Stiles & namiimaa"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={10}
+                        title="Lavender Garden (feat. Feather)"
+                        artist="Silvery SKY"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    />
+                    <TrackListEntry
+                        number={11}
+                        title="Rainbow Kirin"
+                        artist="Foozogz"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    />
+                    <TrackListEntry
+                        number={12}
+                        title="Good Time"
+                        artist="Fox Stevenson"
+                        cover="/images/playlists/2026-mixtape/covers/good-time.jpg"
+                    />
+                    <TrackListEntry
+                        number={13}
+                        title="Another Another Realm"
+                        artist="Faulty, John Kenza & Koa"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={14}
+                        title="confidence (feat. all my pony fellas)"
+                        artist="GrieferPig"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={15}
+                        title="tomodachi life"
+                        artist="Faulty & Koa"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={16}
+                        title="BIRDBRAIN (with OK Glass)"
+                        artist="Jamie Paige"
+                        cover="/images/playlists/2026-mixtape/covers/birdbrain.jpg"
+                    >
+                        <p>
+                            "BIRDBRAIN" was my first proper introduction to vocaloid, thanks to one of my
+                            close friends who got me into it!
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={17}
+                        title="Seabell, Starshine"
+                        artist="replacer"
+                        cover="/images/playlists/2026-mixtape/covers/seabell-starshine.jpg"
+                    />
+                    <TrackListEntry
+                        number={18}
+                        title="Decisions"
+                        artist="Andrei Castañon"
+                        cover="/images/playlists/2026-mixtape/covers/paralives.jpg"
+                    />
+                    <TrackListEntry
+                        number={19}
+                        title="Big Walk Theme (Jumping Voices)"
+                        artist="aksfx"
+                        cover="/images/playlists/2026-mixtape/covers/big-walk-theme.jpg"
+                    >
+                        <p>
+                            On its surface,
+                            <Hyperlink href="https://store.steampowered.com/app/1478500/Big_Walk/">
+                                Big Walk
+                            </Hyperlink>
+                            is a game about solving puzzles with your friends. For me though, the puzzles were
+                            the least important part of the experience.
+                        </p>
+                        <p>
+                            I spent the first half of the game just pushing through, trying to get from one
+                            puzzle to the next to the next and so on, finishing them all pretty quickly. It
+                            was only when we were nearing the end of the game that I really understood what it
+                            was trying to tell me.
+                        </p>
+                        <p>
+                            The game was never about solving puzzles, it was about the moments
+                            <em>between</em> the puzzles - all the downtime when you're aimlessly wandering
+                            and getting lost, talking about whatever's on your mind while waiting for the
+                            train to pick you up, and spending time just doing nothing with your friends for
+                            hours.
+                        </p>
+                        <p>
+                            The final train ride together was one of the most emotional parts of the whole
+                            experience - knowing that what would become my favourite game I've ever played
+                            with my friends was coming to an end and wishing with all of my heart that there
+                            was just one more puzzle for us to find, anything to keep it going just that
+                            little bit longer so it wouldn't be over so soon, then having to come to terms
+                            with the fact that it was over.
+                        </p>
+                        <p>
+                            This is the song that plays during the final ending, after everything is done and
+                            the game is over. For me it encapsulates the entire experience, solving puzzles
+                            together, enjoying time with my closest friends, and the desparation for it not to
+                            end.
+                        </p>
+                        <p>
+                            Big Walk will always have a special place in my heart and sits firmly as one of
+                            the few games which have genuinely changed my life.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={20}
+                        title="Trotting"
+                        artist="SyLv~r"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    />
+                    <TrackListEntry
+                        number={22}
+                        title="Umbrella Beach"
+                        artist="Owl City"
+                        cover="/images/playlists/2026-mixtape/covers/umbrella-beach.jpg"
+                    />
+                    <TrackListEntry
+                        number={23}
+                        title="Brony Heaven (feat. Brittney Ackerman)"
+                        artist="John Kenza"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    />
+                    <TrackListEntry
+                        number={24}
+                        title="Foothold 2026"
+                        artist="Maddie Tourmaline"
+                        cover="/images/playlists/2026-mixtape/covers/foothold.jpg"
+                    />
+                </div>
+            </Flow>
+        </Paper>
+
+        <Paper>
+            <PaperTitle el="h2" title="Side B" />
+            <Flow>
+                <div class="info">
+                    <img src="/images/playlists/2026-mixtape/cover-b-side.jpg" alt="" class="cover-image" />
+                    <div class="details">
+                        <table>
+                            <tr>
+                                <th>Tracks</th>
+                                <td>14</td>
+                            </tr>
+                            <tr>
+                                <th>Duration</th>
+                                <td>52mins</td>
+                            </tr>
+                            <tr>
+                                <th>Created</th>
+                                <td>
+                                    <!-- TODO -->
+                                    <time datetime="2026-12-31">31 December 2026</time>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="links">
+                            <ArrowButton
+                                href="https://www.youtube.com/playlist?list=PLGxUEct3MPbk"
+                                direction="none"
+                            >
+                                Listen on YouTube
+                            </ArrowButton>
+                        </div>
+                    </div>
+                </div>
+                <div class="track-list">
+                    <TrackListEntry
+                        number={1}
+                        title="Parallel Lines (feat. KawaiiSavage)"
+                        artist="Cloudscapes"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={2}
+                        title="Garden of Hopes and Dreams"
+                        artist="Toby Fox"
+                        cover="/images/playlists/2026-mixtape/covers/deltarune-chapter-5.jpg"
+                    />
+                    <TrackListEntry
+                        number={3}
+                        title="Mail It In"
+                        artist="4EverfreeBrony"
+                        cover="/images/playlists/2026-mixtape/covers/mail-it-in.jpg"
+                    />
+                    <TrackListEntry
+                        number={4}
+                        title="Cure"
+                        artist="Twilike Wonder & SpinScissor"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={5}
+                        title="Crosswired (feat. SaxN3ko)"
+                        artist="Maerstrom"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={6}
+                        title="Running Sky"
+                        artist="Toby Fox"
+                        cover="/images/playlists/2026-mixtape/covers/deltarune-chapter-5.jpg"
+                    />
+                    <TrackListEntry
+                        number={7}
+                        title="Dandelion's Dream"
+                        artist="Silvery SKY & Coco Tundra"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={8}
+                        title="The World Becomes Flesh"
+                        artist="Boards of Canada"
+                        cover="/images/playlists/2026-mixtape/covers/inferno.jpg"
+                    />
+                    <TrackListEntry
+                        number={9}
+                        title="Winter Menu Theme"
+                        artist="Voices of the Void"
+                        cover="/images/playlists/2026-mixtape/covers/votv.jpg"
+                    />
+                    <TrackListEntry
+                        number={10}
+                        title="In Good Time"
+                        artist="Meltt"
+                        cover="/images/playlists/2026-mixtape/covers/in-good-time.jpg"
+                    />
+                    <TrackListEntry
+                        number={11}
+                        title="YAS!"
+                        artist="Fox Stevenson"
+                        cover="/images/playlists/2026-mixtape/covers/yas.jpg"
+                    />
+                    <TrackListEntry
+                        number={12}
+                        title="Where We Belong"
+                        artist="Turquoise Splash & John Kenza"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    />
+                    <TrackListEntry
+                        number={13}
+                        title="Peace Be Still"
+                        artist="Maddie Tourmaline"
+                        cover="/images/playlists/2026-mixtape/covers/to-the-stars.jpg"
+                    />
+                    <TrackListEntry
+                        number={14}
+                        title="Grand Waltz Brillante (piano solo)"
+                        artist="Wandering Artist"
+                        cover="/images/playlists/2026-mixtape/covers/grand-waltz-brillante.jpg"
+                    >
+                        <p>
+                            This is it, the final song. This one is a callback to "At The End Of The Day",
+                            which I included at the end of
+                            <Hyperlink href="/playlists/2025-mixtape">last year's mixtape</Hyperlink> - a song
+                            I find to be full of sadness but with some hope still pushing through. This song
+                            feels like a resolution to that, a gentle and relaxed ending that says "despite
+                            everything, it all finally turned out okay."
+                        </p>
+                    </TrackListEntry>
+                </div>
+            </Flow>
+        </Paper>
+        <Paper>
+            <Flow>
+                <p>
+                    Hey! I really hope you enjoyed listening to my mixtape this year. I love making these so
+                    much and it's become such a fun tradition for me now, one I hope to carry on long into the
+                    future.
+                </p>
+            </Flow>
+        </Paper>
+    </Fragment>
+</ContentPage>
+
+<style lang="scss">
+    .info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+
+        gap: 1rem;
+
+        .cover-image {
+            width: 100%;
+            max-width: 25rem;
+            border-radius: 0.33rem;
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        table th {
+            text-align: right;
+            padding-right: 0.5rem;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        @container (width < 570px) {
+            grid-template-columns: 1fr;
+            justify-items: center;
+        }
+    }
+
+    .dedication {
+        font-size: 1em;
+        font-weight: var(--font-medium);
+        text-align: center;
+        padding: 1rem 1.25rem;
+
+        > .title {
+            font-size: 2em;
+            font-weight: var(--font-semibold);
+            line-height: 1;
+
+            margin-bottom: 1.25rem;
+        }
+    }
+
+    .in-loving-memory {
+        display: flex;
+        flex-direction: column;
+
+        padding: 1rem 1.25rem;
+
+        text-align: center;
+
+        > .title {
+            font-size: 2em;
+            font-weight: var(--font-semibold);
+            line-height: 1;
+
+            margin-bottom: 1.25rem;
+        }
+
+        > .image {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            margin-bottom: 1rem;
+        }
+
+        > .name {
+            font-size: 2.2em;
+            font-weight: var(--font-bold);
+            line-height: 1.2;
+        }
+
+        > .date {
+            font-size: 1.25em;
+            font-weight: var(--font-medium);
+            line-height: 1.2;
+        }
+    }
+
+    .track-list {
+        display: flex;
+        flex-direction: column;
+    }
+</style>

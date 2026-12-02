@@ -1,0 +1,76 @@
+---
+import Paper from "$components/containers/Paper.astro";
+import StickyNote from "$components/containers/StickyNote.astro";
+import Flow from "$components/elements/text/Flow.astro";
+import PaperTitle from "$components/elements/text/PaperTitle.astro";
+import Album from "$components/layouts/album-grid/Album.astro";
+import AlbumGrid from "$components/layouts/album-grid/AlbumGrid.astro";
+import NavItem from "$components/navigation/NavItem.astro";
+import NavSection from "$components/navigation/NavSection.astro";
+import ContentPage from "$layouts/ContentPage.astro";
+---
+
+<ContentPage title="Mods">
+    <Fragment slot="navigation">
+        <NavSection name="Navigation">
+            <NavItem name="Home" href="/" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="contents">
+        <NavSection name="On This Page">
+            <NavItem name="Mods" href="#mods" />
+            <NavItem name="Lethal Company" href="#lethal-company" />
+            <NavItem name="Paralives" href="#paralives" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="main">
+        <StickyNote>
+            <Flow>
+                <h2>Work in Progress</h2>
+                <p>
+                    I'm still working on this section, so a lot of stuff is either incomplete or doesn't have
+                    a proper page yet! Be sure to check back again soon when more things are finished.
+                </p>
+                <p>- Paperbark /)</p>
+            </Flow>
+        </StickyNote>
+        <Paper>
+            <PaperTitle el="h1" title="Mods" />
+            <Flow>
+                <p>Here's a list of all the mods I've made!</p>
+            </Flow>
+        </Paper>
+        <Paper>
+            <PaperTitle el="h1" title="Lethal Company" />
+            <AlbumGrid>
+                <Album
+                    title="Pony Plushies"
+                    href="https://thunderstore.io/c/lethal-company/p/Paperbark/PonyPlushies/"
+                    cover="https://ccdn.thunderstore.io/live/repository/icons/Paperbark-PonyPlushies-1.0.1.png"
+                />
+                <Album
+                    title="Paper's Tweaks"
+                    href="https://thunderstore.io/c/lethal-company/p/Paperbark/PapersTweaks/"
+                    cover="https://ccdn.thunderstore.io/live/repository/icons/Paperbark-PapersTweaks-1.1.0.png"
+                />
+            </AlbumGrid>
+        </Paper>
+        <Paper>
+            <PaperTitle el="h1" title="Paralives" />
+            <AlbumGrid>
+                <Album
+                    title="Colourful Emotions"
+                    href="https://steamcommunity.com/sharedfiles/filedetails/?id=3733499728"
+                    cover="https://images.steamusercontent.com/ugc/12710154470232184486/A4DFD4663D0FD51FE1D9C08B3383B411DE411DE9/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false"
+                />
+                <Album
+                    title="Lot Music Anywhere"
+                    href="https://steamcommunity.com/sharedfiles/filedetails/?id=3735094711"
+                    cover="https://images.steamusercontent.com/ugc/15234150314797350147/87426CBEEEA985AFC4570D5CA796EA94F9E25A73/?imw=5000&imh=5000&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false"
+                />
+            </AlbumGrid>
+        </Paper>
+    </Fragment>
+</ContentPage>
