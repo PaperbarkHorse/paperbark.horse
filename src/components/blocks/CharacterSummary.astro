@@ -20,15 +20,13 @@ let { name, image, reactions } = Astro.props;
             <PaperTitle el="h1" title={name} spacing={false} />
         </div>
         <div class="polaroid-container">
-            <Polaroid src={image} angle="3deg" width="100%" />
+            <Polaroid src={image} angle="3deg" width="100%" lightbox="default" />
         </div>
-        {
-            reactions && (
-                <div class="reactions-container">
-                    <Reactions {...reactions} />
-                </div>
-            )
-        }
+        {reactions && (
+            <div class="reactions-container">
+                <Reactions {...reactions} />
+            </div>
+        )}
         <div class="info-container">
             <slot name="info" />
         </div>

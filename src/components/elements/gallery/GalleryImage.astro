@@ -3,22 +3,22 @@ import Flow from "$components/elements/text/Flow.astro";
 
 interface Props {
     src: string;
+    lightbox?: string;
+    caption?: string;
 }
 
-let { src } = Astro.props;
+let { src, lightbox, caption } = Astro.props;
 ---
 
 <figure class="gallery-image">
-    <a href={src} target="_blank">
-        <img {src} alt="" />
-    </a>
-    <figcaption>
-        <Flow>
-            <p>
-                <slot />
-            </p>
-        </Flow>
-    </figcaption>
+    <img {src} alt="" data-lightbox={lightbox} />
+    {caption && (
+        <figcaption>
+            <Flow>
+                <p>{caption}</p>
+            </Flow>
+        </figcaption>
+    )}
 </figure>
 
 <style lang="scss">

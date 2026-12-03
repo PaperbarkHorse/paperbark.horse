@@ -89,16 +89,12 @@ let duration = formatDuration(totalDuration);
     <Fragment slot="contents">
         <NavSection name="On This Page">
             <NavItem name={playlist.name} href="#playlist" />
-            {
-                playlist.disks.map((disk, diskIndex) => (
-                    <NavItem
-                        name={
-                            playlist.disks.length > 1 ? (disk.label ?? `Disk ${diskIndex + 1}`) : "Tracklist"
-                        }
-                        href={`#disk-${diskIndex + 1}`}
-                    />
-                ))
-            }
+            {playlist.disks.map((disk, diskIndex) => (
+                <NavItem
+                    name={playlist.disks.length > 1 ? (disk.label ?? `Disk ${diskIndex + 1}`) : "Tracklist"}
+                    href={`#disk-${diskIndex + 1}`}
+                />
+            ))}
         </NavSection>
     </Fragment>
 
@@ -107,110 +103,90 @@ let duration = formatDuration(totalDuration);
             <PaperTitle el="h1" title={playlist.name} id="playlist" />
             <Flow>
                 <div class="info">
-                    <img src={playlist.cover} alt="" class="cover-image" />
+                    <img src={playlist.cover} alt="" class="cover-image" data-lightbox="default" />
                     <div class="details">
                         <table>
-                            {
-                                playlist.disks.length > 1 && (
-                                    <tr>
-                                        <th>Disks</th>
-                                        <td>{playlist.disks.length}</td>
-                                    </tr>
-                                )
-                            }
-                            {
-                                totalTracks > 0 && (
-                                    <tr>
-                                        <th>Tracks</th>
-                                        <td>{totalTracks}</td>
-                                    </tr>
-                                )
-                            }
-                            {
-                                totalDuration > 0 && (
-                                    <tr>
-                                        <th>Duration</th>
-                                        <td>{duration}</td>
-                                    </tr>
-                                )
-                            }
-                            {
-                                playlist.created && (
-                                    <tr>
-                                        <th>Created</th>
-                                        <td>
-                                            <Date date={playlist.created} />
-                                        </td>
-                                    </tr>
-                                )
-                            }
-                            {
-                                playlist.updated && (
-                                    <tr>
-                                        <th>Updated</th>
-                                        <td>
-                                            <Date date={playlist.updated} />
-                                        </td>
-                                    </tr>
-                                )
-                            }
+                            {playlist.disks.length > 1 && (
+                                <tr>
+                                    <th>Disks</th>
+                                    <td>{playlist.disks.length}</td>
+                                </tr>
+                            )}
+                            {totalTracks > 0 && (
+                                <tr>
+                                    <th>Tracks</th>
+                                    <td>{totalTracks}</td>
+                                </tr>
+                            )}
+                            {totalDuration > 0 && (
+                                <tr>
+                                    <th>Duration</th>
+                                    <td>{duration}</td>
+                                </tr>
+                            )}
+                            {playlist.created && (
+                                <tr>
+                                    <th>Created</th>
+                                    <td>
+                                        <Date date={playlist.created} />
+                                    </td>
+                                </tr>
+                            )}
+                            {playlist.updated && (
+                                <tr>
+                                    <th>Updated</th>
+                                    <td>
+                                        <Date date={playlist.updated} />
+                                    </td>
+                                </tr>
+                            )}
                         </table>
                         <div class="links">
-                            {
-                                playlist.links?.youtube && (
-                                    <ArrowButton href={playlist.links.youtube} direction="none">
-                                        Listen on YouTube
-                                    </ArrowButton>
-                                )
-                            }
-                            {
-                                playlist.links?.spotify && (
-                                    <ArrowButton href={playlist.links.spotify} direction="none">
-                                        Listen on Spotify
-                                    </ArrowButton>
-                                )
-                            }
+                            {playlist.links?.youtube && (
+                                <ArrowButton href={playlist.links.youtube} direction="none">
+                                    Listen on YouTube
+                                </ArrowButton>
+                            )}
+                            {playlist.links?.spotify && (
+                                <ArrowButton href={playlist.links.spotify} direction="none">
+                                    Listen on Spotify
+                                </ArrowButton>
+                            )}
                         </div>
-                        {
-                            reactions && (
-                                <div class="reactions">
-                                    <Reactions {...reactions} />
-                                </div>
-                            )
-                        }
+                        {reactions && (
+                            <div class="reactions">
+                                <Reactions {...reactions} />
+                            </div>
+                        )}
                     </div>
                 </div>
                 {Astro.slots["playlist-description"] && <slot name="playlist-description" />}
             </Flow>
         </Paper>
-        {
-            playlist.disks.map((disk, diskIndex) => (
-                <Paper>
-                    <PaperTitle
-                        el="h2"
-                        title={
-                            disk.label ?? (playlist.disks.length > 1 ? `Disk ${diskIndex + 1}` : "Tracklist")
-                        }
-                        id={`disk-${diskIndex + 1}`}
-                    />
-                    <Flow>
-                        {Astro.slots[`disk-${diskIndex + 1}-description`] && (
-                            <slot name={`disk-${diskIndex + 1}-description`} />
-                        )}
-                        <ol class="track-list">
-                            {disk.tracks.map((track, trackIndex) => (
-                                <li>
-                                    <div class="track-entry">
-                                        <span class="title">{track.title}</span>
-                                        <span class="artist">{track.artist}</span>
-                                    </div>
-                                </li>
-                            ))}
-                        </ol>
-                    </Flow>
-                </Paper>
-            ))
-        }
+        {playlist.disks.map((disk, diskIndex) => (
+            <Paper>
+                <PaperTitle
+                    el="h2"
+                    title={disk.label ?? (playlist.disks.length > 1 ? `Disk ${diskIndex + 1}` : "Tracklist")}
+                    id={`disk-${diskIndex + 1}`}
+                />
+                <Flow>
+                    {Astro.slots[`disk-${diskIndex + 1}-description`] && (
+                        <slot name={`disk-${diskIndex + 1}-description`} />
+                    )}
+                    <ol class="track-list">
+                        {disk.tracks.map((track, trackIndex) => (
+                            <li>
+                                <div class="track-entry">
+                                    <span class="title">{track.title}</span>
+                                    <span class="artist">{track.artist}</span>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                </Flow>
+            </Paper>
+        ))}
     </Fragment>
 </ContentPage>
 
