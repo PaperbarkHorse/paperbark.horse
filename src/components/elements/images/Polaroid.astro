@@ -15,9 +15,8 @@ const { src, alt = "", width, dynamic = false, angle = "0deg", lightbox } = Astr
     class:list={["polaroid", { dynamic }]}
     style={{ "--polaroid-width": width, "--polaroid-angle": angle }}
     data-lightbox={lightbox}
-    draggable="false"
 >
-    {src ? <img {src} {alt} /> : <slot />}
+    {src ? <img {src} {alt} draggable="false" /> : <slot />}
 </div>
 
 <style is:global lang="scss">

@@ -2,7 +2,7 @@
     export type LightboxItemBase = {
         id: Symbol;
         element: HTMLElement;
-        group: string;
+        group: string | Symbol;
         order: number;
         thumbnail: string;
         clickHandler?: (this: HTMLElement, ev: PointerEvent) => any;
@@ -36,10 +36,12 @@
         for (let element of elements) {
             if (!(element instanceof HTMLElement)) continue;
 
-            let group = element.getAttribute("data-lightbox")!;
+            let group: string | Symbol = element.getAttribute("data-lightbox")!;
             let order = element.hasAttribute("data-lightbox-order")
                 ? parseInt(element.getAttribute("data-lightbox-order")!)
                 : nextOrder++;
+
+            if (group === "") group = Symbol();
 
             let img = element instanceof HTMLImageElement ? element : element.querySelector("img");
 

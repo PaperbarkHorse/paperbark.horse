@@ -26,6 +26,7 @@ import Reactions from "$components/elements/Reactions.astro";
     <Fragment slot="navigation">
         <NavSection name="Navigation">
             <NavItem name="Home" href="/" />
+            <NavItem name="Playlists" href="/playlists" />
         </NavSection>
     </Fragment>
 
@@ -45,7 +46,7 @@ import Reactions from "$components/elements/Reactions.astro";
                         src="/images/playlists/2025-mixtape.jpg"
                         alt=""
                         class="cover-image"
-                        data-lightbox="default"
+                        data-lightbox=""
                     />
                     <div class="details">
                         <table>
@@ -238,7 +239,7 @@ import Reactions from "$components/elements/Reactions.astro";
                         src="/images/playlists/2025-mixtape-b-side.jpg"
                         alt=""
                         class="cover-image"
-                        data-lightbox="default"
+                        data-lightbox=""
                     />
                     <div class="details">
                         <table>
@@ -342,7 +343,7 @@ import Reactions from "$components/elements/Reactions.astro";
 <style lang="scss">
     .info {
         display: grid;
-        grid-template-columns: 4fr 3fr;
+        grid-template-columns: 1fr 1fr;
         align-items: start;
 
         gap: 1rem;

@@ -103,7 +103,7 @@ let duration = formatDuration(totalDuration);
             <PaperTitle el="h1" title={playlist.name} id="playlist" />
             <Flow>
                 <div class="info">
-                    <img src={playlist.cover} alt="" class="cover-image" data-lightbox="default" />
+                    <img src={playlist.cover} alt="" class="cover-image" data-lightbox="" />
                     <div class="details">
                         <table>
                             {playlist.disks.length > 1 && (
@@ -193,7 +193,7 @@ let duration = formatDuration(totalDuration);
 <style lang="scss">
     .info {
         display: grid;
-        grid-template-columns: 4fr 3fr;
+        grid-template-columns: 1fr 1fr;
         align-items: start;
 
         gap: 1rem;
