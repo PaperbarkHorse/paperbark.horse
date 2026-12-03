@@ -5,12 +5,17 @@ interface Props {
     width?: string;
     dynamic?: boolean;
     angle?: string;
+    lightbox?: string;
 }
 
-const { src, alt = "", width, dynamic = false, angle = "0deg" } = Astro.props;
+const { src, alt = "", width, dynamic = false, angle = "0deg", lightbox } = Astro.props;
 ---
 
-<div class:list={["polaroid", { dynamic }]} style={{ "--polaroid-width": width, "--polaroid-angle": angle }}>
+<div
+    class:list={["polaroid", { dynamic }]}
+    style={{ "--polaroid-width": width, "--polaroid-angle": angle }}
+    data-lightbox={lightbox}
+>
     {src ? <img {src} {alt} /> : <slot />}
 </div>
 
