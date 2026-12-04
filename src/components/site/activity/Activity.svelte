@@ -1,7 +1,7 @@
 <script lang="ts">
     import { onMount, type ComponentProps } from "svelte";
-    import ActivityPony from "./ActivityPony.svelte";
     import { fade, fly } from "svelte/transition";
+    import ActivityPony from "./ActivityPony.svelte";
 
     let activities: any = $state(null);
     let updateTime: number = $state(0);
@@ -10,6 +10,8 @@
         if (activities === null || activities === undefined) return null;
         return activities[0] ?? null;
     });
+
+    let awaitingFirstActivity = $state(true);
 
     let musicProgress = $derived.by(() => {
         if (!activity) return null;
@@ -295,8 +297,7 @@
             let data = JSON.parse(event.data);
 
             if (data.event === "activity-update") {
-                console.log(`Live activity updated`);
-                console.log(data);
+                awaitingFirstActivity = false;
                 activities = data.activities;
             }
         });
@@ -345,187 +346,241 @@
             </div>
         </div>
     {/if}
-    <div class="details">
-        <div class="detail-header">
-            <h2 class="title">Paperbark is currently...</h2>
-            <span class="activity-name">
-                {activityName}
-                {#if hasTimedActions && hypeMode}
-                    <img
-                        class={["enhanced-icon", { active: enhancedIconActive }]}
-                        src="/assets/icons/enhanced.svg"
-                        alt=""
-                        title="Paperbark will react to this song! They'll sync up to exactly what I'm listening to and they might dance or shout out lyrics as I'm hearing them."
-                    />
-                {/if}
-            </span>
-        </div>
-        {#if activity}
-            {#if activity.type === "music" && activity.track}
-                <div class="music-playback">
-                    <div class="cover-image">
-                        <img
-                            src={activity.track?.cover ?? "/images/default-cover-art.png"}
-                            alt=""
-                            class="cover-image"
-                        />
-                        {#if activity.track?.favourite === true}
-                            <div
-                                class="favourite-heart"
-                                style:--heart-pulse-rate={`${favouriteHeartPulseRate}s`}
-                            >
-                                <div class="shadow">
-                                    <img src="/assets/icons/favourite-heart-shadow.svg" alt="" />
-                                </div>
-                                <div class="foreground">
-                                    <img src="/assets/icons/favourite-heart.svg" alt="" />
-                                </div>
-                            </div>
-                        {/if}
-                        {#if activity.playlist && activity.playlist.cover}
-                            <a
-                                class="playlist-icon"
-                                href={activity.playlist.url}
-                                title={activity.playlist.name}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
+    <div class="details-container">
+        {#if !awaitingFirstActivity}
+            {#key `${activity?.key}${activity?.type}${activityName}`}
+                <div
+                    class="details"
+                    in:fly={{ duration: 800, x: -10, delay: 200 }}
+                    out:fly={{ duration: 800, x: 10 }}
+                >
+                    <div class="detail-header">
+                        <h2 class="title">Paperbark is currently...</h2>
+                        <span class="activity-name">
+                            {activityName}
+                            {#if hasTimedActions && hypeMode}
                                 <img
-                                    src={activity.playlist.cover ?? "/images/default-cover-art.png"}
+                                    class={["enhanced-icon", { active: enhancedIconActive }]}
+                                    src="/assets/icons/enhanced.svg"
                                     alt=""
+                                    title="Paperbark will react to this song! They'll sync up to exactly what I'm listening to and they might dance or shout out lyrics as I'm hearing them."
                                 />
-                            </a>
-                        {/if}
+                            {/if}
+                        </span>
                     </div>
-                    <div class="music-info">
-                        <div class="music-details">
-                            {#if activity.track?.title}
-                                <span class="music-title" title={activity.track.title}>
-                                    {activity.track.title}
-                                </span>
-                            {/if}
-                            {#if activity.track?.artist}
-                                <span class="music-artist" title={activity.track.artist}>
-                                    {activity.track.artist}
-                                </span>
-                            {/if}
-                            {#if activity.track?.album && activity.track?.album !== activity.track?.title && activity.track?.album !== activity.track?.artist}
-                                {#if activity.track.albumArtist && activity.track.albumArtist !== activity.track.artist && activity.track.albumArtist !== activity.track.album}
-                                    <span
-                                        class="music-album"
-                                        title={`${activity.track.albumArtist} - ${activity.track.album}`}
+                    {#if activity}
+                        {#if activity.type === "music" && activity.track}
+                            <div class="music-container">
+                                {#key `${activity.track?.title}${activity.track?.artist}`}
+                                    <div
+                                        class="music-playback"
+                                        in:fly={{ duration: 500, y: 10, delay: 125 }}
+                                        out:fly={{ duration: 500, y: -10 }}
                                     >
-                                        {activity.track.albumArtist} - {activity.track.album}
-                                    </span>
-                                {:else}
-                                    <span class="music-album" title={activity.track.album}>
-                                        {activity.track.album}
-                                    </span>
-                                {/if}
-                            {/if}
-                        </div>
-                        {#if musicProgress}
-                            <div class="music-progress" style:--progress={musicProgress.progress}>
-                                <div class="music-progress-bar"></div>
+                                        <div class="cover-image">
+                                            <img
+                                                src={activity.track?.cover ?? "/images/default-cover-art.png"}
+                                                alt=""
+                                                class="cover-image"
+                                            />
+                                            {#if activity.track?.favourite === true}
+                                                <div
+                                                    class="favourite-heart"
+                                                    style:--heart-pulse-rate={`${favouriteHeartPulseRate}s`}
+                                                >
+                                                    <div class="shadow">
+                                                        <img
+                                                            src="/assets/icons/favourite-heart-shadow.svg"
+                                                            alt=""
+                                                        />
+                                                    </div>
+                                                    <div class="foreground">
+                                                        <img src="/assets/icons/favourite-heart.svg" alt="" />
+                                                    </div>
+                                                </div>
+                                            {/if}
+                                            {#if activity.playlist && activity.playlist.cover}
+                                                <a
+                                                    class="playlist-icon"
+                                                    href={activity.playlist.url}
+                                                    title={activity.playlist.name}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <img
+                                                        src={activity.playlist.cover ??
+                                                            "/images/default-cover-art.png"}
+                                                        alt=""
+                                                    />
+                                                </a>
+                                            {/if}
+                                        </div>
+                                        <div class="music-info">
+                                            <div class="music-details">
+                                                {#if activity.track?.title}
+                                                    <span class="music-title" title={activity.track.title}>
+                                                        {activity.track.title}
+                                                    </span>
+                                                {/if}
+                                                {#if activity.track?.artist}
+                                                    <span class="music-artist" title={activity.track.artist}>
+                                                        {activity.track.artist}
+                                                    </span>
+                                                {/if}
+                                                {#if activity.track?.album && activity.track?.album !== activity.track?.title && activity.track?.album !== activity.track?.artist}
+                                                    {#if activity.track.albumArtist && activity.track.albumArtist !== activity.track.artist && activity.track.albumArtist !== activity.track.album}
+                                                        <span
+                                                            class="music-album"
+                                                            title={`${activity.track.albumArtist} - ${activity.track.album}`}
+                                                        >
+                                                            {activity.track.albumArtist} - {activity.track
+                                                                .album}
+                                                        </span>
+                                                    {:else}
+                                                        <span
+                                                            class="music-album"
+                                                            title={activity.track.album}
+                                                        >
+                                                            {activity.track.album}
+                                                        </span>
+                                                    {/if}
+                                                {/if}
+                                            </div>
+                                            {#if musicProgress}
+                                                <div
+                                                    class="music-progress"
+                                                    style:--progress={musicProgress.progress}
+                                                >
+                                                    <div class="music-progress-bar"></div>
+                                                </div>
+                                            {/if}
+                                        </div>
+                                    </div>
+                                {/key}
                             </div>
                         {/if}
-                    </div>
-                </div>
-            {/if}
-            {#if activity.type === "radio" && activity.radio}
-                <div class="music-playback">
-                    <div class="cover-image">
-                        <img
-                            src={activity.track?.cover ??
-                                activity.radio?.cover ??
-                                "/images/default-cover-art.png"}
-                            alt=""
-                            class="cover-image"
-                        />
-                    </div>
-                    <div class="music-info">
-                        <div class="music-details">
-                            {#if activity.track?.title}
-                                <span class="music-title" title={activity.track.title}>
-                                    {activity.track.title}
-                                </span>
-                            {/if}
-                            {#if activity.track?.artist}
-                                <span class="music-artist" title={activity.track.artist}>
-                                    {activity.track.artist}
-                                </span>
-                            {/if}
-                            {#if activity.radio?.name}
-                                <span class="music-album" title={activity.radio?.name}>
-                                    {#if activity.radio?.url}
-                                        <a
-                                            href={activity.radio.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            {activity.radio?.name}
-                                        </a>
-                                    {:else}
-                                        {activity.radio?.name}
+                        {#if activity.type === "radio" && activity.radio}
+                            <div class="music-container">
+                                {#key `${activity.radio?.name}`}
+                                    <div
+                                        class="music-playback"
+                                        in:fly={{ duration: 500, y: 10, delay: 125 }}
+                                        out:fly={{ duration: 500, y: -10 }}
+                                    >
+                                        <div class="cover-image">
+                                            <img
+                                                src={activity.track?.cover ??
+                                                    activity.radio?.cover ??
+                                                    "/images/default-cover-art.png"}
+                                                alt=""
+                                                class="cover-image"
+                                            />
+                                        </div>
+                                        <div class="music-info">
+                                            <div class="music-details">
+                                                {#if activity.track?.title}
+                                                    <span class="music-title" title={activity.track.title}>
+                                                        {activity.track.title}
+                                                    </span>
+                                                {/if}
+                                                {#if activity.track?.artist}
+                                                    <span class="music-artist" title={activity.track.artist}>
+                                                        {activity.track.artist}
+                                                    </span>
+                                                {/if}
+                                                {#if activity.radio?.name}
+                                                    <span class="music-album" title={activity.radio?.name}>
+                                                        {#if activity.radio?.url}
+                                                            <a
+                                                                href={activity.radio.url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                            >
+                                                                {activity.radio?.name}
+                                                            </a>
+                                                        {:else}
+                                                            {activity.radio?.name}
+                                                        {/if}
+                                                    </span>
+                                                {/if}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {/key}
+                            </div>
+                        {/if}
+                        {#if (activity.type === "software" || activity.type === "programming" || activity.type === "art" || activity.type === "music-production") && activity.software}
+                            <div class="software-info">
+                                {#if activity.software.cover}
+                                    <img src={activity.software.cover} alt="" class="software-cover" />
+                                {:else}
+                                    <img
+                                        src="/images/default-software-cover.png"
+                                        alt=""
+                                        class="software-cover"
+                                    />
+                                {/if}
+                                <div class="software-details">
+                                    <span class="software-name">
+                                        {#if activity.software?.url}
+                                            <a
+                                                href={activity.software.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {activity.software.name}
+                                            </a>
+                                        {:else}
+                                            {activity.software.name}
+                                        {/if}
+                                    </span>
+                                    {#if activeSince}
+                                        <span class="active-since">{activeSince}</span>
                                     {/if}
-                                </span>
-                            {/if}
+                                </div>
+                            </div>
+                        {/if}
+                        {#if activity.type === "game" && activity.game}
+                            <div class="game-info">
+                                {#if activity.game.cover}
+                                    <img src={activity.game.cover} alt="" class="game-cover" />
+                                {:else}
+                                    <img src="/images/default-game-cover.png" alt="" class="game-cover" />
+                                {/if}
+                                <div class="game-details">
+                                    <span class="game-name">
+                                        {#if activity.game?.url}
+                                            <a
+                                                href={activity.game.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {activity.game.name}
+                                            </a>
+                                        {:else}
+                                            {activity.game.name}
+                                        {/if}
+                                    </span>
+                                    {#if activeSince}
+                                        <span class="active-since">{activeSince}</span>
+                                    {/if}
+                                </div>
+                            </div>
+                        {/if}
+                        {#if activity?.metadata?.["site.activity.info"]}
+                            <div class="info">{activity.metadata["site.activity.info"]}</div>
+                        {/if}
+                    {:else}
+                        <div class="info">
+                            I'm offline right now. Check back later when I'm doing something more interesting!
                         </div>
-                    </div>
-                </div>
-            {/if}
-            {#if (activity.type === "software" || activity.type === "programming" || activity.type === "art" || activity.type === "music-production") && activity.software}
-                <div class="software-info">
-                    {#if activity.software.cover}
-                        <img src={activity.software.cover} alt="" class="software-cover" />
-                    {:else}
-                        <img src="/images/default-software-cover.png" alt="" class="software-cover" />
                     {/if}
-                    <div class="software-details">
-                        <span class="software-name">
-                            {#if activity.software?.url}
-                                <a href={activity.software.url} target="_blank" rel="noopener noreferrer">
-                                    {activity.software.name}
-                                </a>
-                            {:else}
-                                {activity.software.name}
-                            {/if}
-                        </span>
-                        {#if activeSince}
-                            <span class="active-since">{activeSince}</span>
-                        {/if}
-                    </div>
                 </div>
-            {/if}
-            {#if activity.type === "game" && activity.game}
-                <div class="game-info">
-                    {#if activity.game.cover}
-                        <img src={activity.game.cover} alt="" class="game-cover" />
-                    {:else}
-                        <img src="/images/default-game-cover.png" alt="" class="game-cover" />
-                    {/if}
-                    <div class="game-details">
-                        <span class="game-name">
-                            {#if activity.game?.url}
-                                <a href={activity.game.url} target="_blank" rel="noopener noreferrer">
-                                    {activity.game.name}
-                                </a>
-                            {:else}
-                                {activity.game.name}
-                            {/if}
-                        </span>
-                        {#if activeSince}
-                            <span class="active-since">{activeSince}</span>
-                        {/if}
-                    </div>
-                </div>
-            {/if}
-            {#if activity?.metadata?.["site.activity.info"]}
-                <div class="info">{activity.metadata["site.activity.info"]}</div>
-            {/if}
+            {/key}
         {:else}
-            <div class="info">
-                I'm offline right now. Check back later when I'm doing something more interesting!
+            <div class="loading-container">
+                <div class="loading-spinner"></div>
+                <div>Loading...</div>
             </div>
         {/if}
     </div>
@@ -546,8 +601,9 @@
         display: grid;
         grid-template-columns: 1fr 10rem;
         grid-template-areas: "details pony";
+        align-items: center;
 
-        gap: 1rem;
+        gap: 0 1rem;
     }
 
     a[href] {
@@ -557,12 +613,21 @@
         }
     }
 
+    .details-container {
+        position: relative;
+        height: 10rem;
+
+        grid-area: details;
+        min-width: 0;
+    }
+
     .details {
+        position: absolute;
+        inset: 0;
+
         display: flex;
         flex-direction: column;
         justify-content: center;
-        grid-area: details;
-        min-width: 0;
 
         gap: 1rem;
 
@@ -593,7 +658,15 @@
         line-height: 1.25;
     }
 
+    .music-container {
+        position: relative;
+        height: 5rem;
+    }
+
     .music-playback {
+        position: absolute;
+        inset: 0;
+
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -961,6 +1034,47 @@
                 width: 2rem;
                 transform: translate(50%, 80%);
             }
+        }
+    }
+
+    .loading-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        gap: 1rem;
+
+        color: color-mix(in oklch, var(--text-black) 33%, var(--paper-white));
+        font-weight: var(--font-medium);
+        text-align: center;
+
+        translate: -50% -50%;
+    }
+
+    .loading-spinner {
+        width: 3rem;
+        aspect-ratio: 1;
+
+        border: 0.3rem solid color-mix(in oklch, var(--text-black) 5%, var(--paper-white));
+        border-top: 0.3rem solid color-mix(in oklch, var(--text-black) 33%, var(--paper-white));
+        border-radius: 50%;
+
+        animation-name: loading-spinner;
+        animation-duration: 0.8s;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+    }
+
+    @keyframes loading-spinner {
+        0% {
+            transform: rotate(0turn);
+        }
+        100% {
+            transform: rotate(1turn);
         }
     }
 </style>
