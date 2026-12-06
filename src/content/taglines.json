@@ -709,5 +709,43 @@
     "160": {
         "type": "text",
         "text": "Dog in disguise!"
+    },
+    "161": {
+        "type": "quote",
+        "text": "I am one in a krillion!"
+    },
+    "162": {
+        "type": "text",
+        "text": "It's as shrimple as that!"
+    },
+    "163": {
+        "type": "text",
+        "text": "Fibre optic Friday!"
+    },
+    "164": {
+        "type": "text",
+        "text": "You've gotta be squidding me!"
+    },
+    "165": {
+        "type": "quote",
+        "text": "This chair? Not clothes.",
+        "href": "https://youtu.be/YHp6wHBGUjk?t=836"
+    },
+    "166": {
+        "type": "text",
+        "text": "* Plink *"
+    },
+    "167": {
+        "type": "text",
+        "text": "The horse of ragebait and silliness"
+    },
+    "168": {
+        "type": "quote",
+        "text": "You voted and we listened!",
+        "href": "https://youtu.be/Ty3-yVT16Uo?t=18"
+    },
+    "169": {
+        "type": "text",
+        "text": "Teamwork makes the dream work!"
     }
 }
