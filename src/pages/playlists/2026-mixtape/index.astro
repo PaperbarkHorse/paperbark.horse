@@ -44,6 +44,43 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
     <Fragment slot="main">
         <Paper>
             <PaperTitle el="h1" title="2026 Mixtape" />
+            <div class="playlist-hero">
+                <Flow>
+                    <div class="covers">
+                        <img src="/images/playlists/2026-mixtape/cover-a-side.jpg" alt="" />
+                        <img src="/images/playlists/2026-mixtape/cover-b-side.jpg" alt="" />
+                    </div>
+                    <p>
+                        Welcome to my <strong>2026 Mixtape</strong>! This is a tradition I do annually where I
+                        pick my favourite and most influential songs from throughout the year and compile them
+                        all into a playlist that would (usually, in theory) fit on a cassette tape!
+                    </p>
+                    <p>
+                        This year's mixtape is split into two halves: <strong>Side A</strong> is the main
+                        portion of the playlist, and the part I spent the most time on, while
+                        <strong>Side B</strong> is a handful of extra songs that I still wanted to include but
+                        couldn't fit nicely in the first half.
+                    </p>
+                    <p>
+                        You should start with <strong>Side A</strong>, then move on to <strong>Side B</strong>
+                        if you'd like to listen to more. <strong>Side A</strong> is the most important half of
+                        the mixtape.
+                    </p>
+                    <p>
+                        I recommend listening through each side in order
+                        <strong>without shuffle</strong>, preferably in one sitting if you can, since every
+                        song leads into the next. If you're planning on listening to both sides, the best
+                        place to take a break is after <strong>Side A</strong> is finished.
+                    </p>
+                    <p>
+                        I've also written a little about each song and why I chose to include them, which
+                        you're welcome to read through as you listen. You don't have to of course, it should
+                        be just as enjoyable without my commentary, but it'll give you some more context if
+                        you're interested.
+                    </p>
+                    <p>I hope you enjoy the mixtape!</p>
+                </Flow>
+            </div>
         </Paper>
 
         <Paper>
@@ -496,6 +533,49 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
 </ContentPage>
 
 <style lang="scss">
+    .playlist-hero {
+        display: flex;
+        flex-direction: column;
+
+        .covers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            container-type: inline-size;
+            width: 100%;
+
+            padding: 3cqw 0;
+
+            img {
+                width: 100%;
+
+                border: 1.5cqw solid white;
+
+                box-shadow: var(--shadow-large);
+
+                &:nth-child(1) {
+                    rotate: -5deg;
+                    translate: 5cqw 0;
+                    z-index: 1;
+                }
+
+                &:nth-child(2) {
+                    rotate: 5deg;
+                    translate: -5cqw 0;
+                    scale: 90%;
+                }
+            }
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+
+            gap: 1rem;
+        }
+    }
+
     .info {
         display: grid;
         grid-template-columns: 1fr 1fr;
