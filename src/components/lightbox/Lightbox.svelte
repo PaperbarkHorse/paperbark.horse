@@ -17,7 +17,9 @@
 </script>
 
 <script lang="ts">
-    import { onDestroy, onMount, tick } from "svelte";
+    import { onDestroy, onMount, tick, type Snippet } from "svelte";
+
+    let { closeIcon, prevIcon, nextIcon }: any = $props();
 
     let items: LightboxItem[] = $state([]);
 
@@ -180,11 +182,15 @@
             <img src={showingItem.src} alt="" draggable="false" class="viewport-object" />
         </div>
         <div class="buttons">
-            <button class="button" onclick={() => close()}>X</button>
+            <button class="button" onclick={() => close()}>
+                {@render closeIcon()}
+            </button>
         </div>
         {#if showingItems.length > 1}
             <div class="toolbar">
-                <button class="button" onclick={() => seekPrevious()}>&lt;</button>
+                <button class="button" onclick={() => seekPrevious()}>
+                    {@render prevIcon()}
+                </button>
                 <div class="thumbnails" bind:this={thumbnailsDiv}>
                     {#each showingItems as item, index}
                         <button
@@ -195,7 +201,9 @@
                         </button>
                     {/each}
                 </div>
-                <button class="button" onclick={() => seekNext()}>&gt;</button>
+                <button class="button" onclick={() => seekNext()}>
+                    {@render nextIcon()}
+                </button>
             </div>
         {/if}
     </div>
@@ -204,6 +212,11 @@
 <style lang="scss">
     :global([data-lightbox-interactive]) {
         cursor: pointer;
+    }
+
+    :global(.lightbox svg) {
+        width: 2rem;
+        height: 2rem;
     }
 
     .lightbox {
@@ -226,7 +239,11 @@
         }
 
         .button {
-            padding: 0.75rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+
+            padding: 0.5rem;
 
             border-radius: 0.2rem;
 

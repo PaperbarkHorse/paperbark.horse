@@ -2,7 +2,7 @@
 import "$styles/site.scss";
 import "$styles/flow.scss";
 import "$styles/fonts/lexend.scss";
-import Lightbox from "$components/lightbox/Lightbox.svelte";
+import Lightbox from "$components/lightbox/Lightbox.astro";
 
 interface Props {
     title?: string;
@@ -26,7 +26,7 @@ let { title, bodyClass } = Astro.props;
         <slot name="head" />
     </head>
     <body class={bodyClass}>
-        <Lightbox client:only="svelte" />
+        <Lightbox />
         <slot />
     </body>
 </html>

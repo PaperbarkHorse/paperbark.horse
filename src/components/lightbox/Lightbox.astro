@@ -1,0 +1,18 @@
+---
+import Lightbox from "$components/lightbox/Lightbox.svelte";
+import CloseIcon from "$assets/icons/x.svg";
+import PrevIcon from "$assets/icons/chevron-left.svg";
+import NextIcon from "$assets/icons/chevron-right.svg";
+---
+
+<Lightbox client:only="svelte">
+    <Fragment slot="closeIcon">
+        <CloseIcon />
+    </Fragment>
+    <Fragment slot="prevIcon">
+        <PrevIcon />
+    </Fragment>
+    <Fragment slot="nextIcon">
+        <NextIcon />
+    </Fragment>
+</Lightbox>
