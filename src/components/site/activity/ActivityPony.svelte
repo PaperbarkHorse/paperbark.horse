@@ -104,6 +104,10 @@
             src: "/images/activity/making-music.gif",
             width: 44,
         },
+        "party": {
+            src: "/images/activity/party.gif",
+            width: 43,
+        },
     } as const;
 
     const sitStateSrcs = [
