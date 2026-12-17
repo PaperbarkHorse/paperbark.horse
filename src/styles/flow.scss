@@ -175,6 +175,21 @@
             background-color: var(--highlighter-green);
         }
     }
+
+    > blockquote {
+        color: color-mix(in oklab, var(--paper-white), var(--text-black) 60%);
+        font-style: italic;
+
+        &::before {
+            content: open-quote;
+            padding-right: 0.1em;
+        }
+
+        &::after {
+            content: close-quote;
+            padding-left: 0.1em;
+        }
+    }
 }
 
 .theme-sticky-note .flow {
