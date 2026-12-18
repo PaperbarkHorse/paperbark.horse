@@ -10,6 +10,8 @@ import Reactions from "$components/elements/Reactions.astro";
 import Polaroid from "$components/elements/images/Polaroid.astro";
 import TrackListEntry from "./_TrackListEntry.astro";
 import Hyperlink from "$components/elements/text/Hyperlink.astro";
+import Emoticon from "$components/elements/images/Emoticon.astro";
+import StickyNote from "$components/containers/StickyNote.astro";
 ---
 
 <ContentPage title="2026 Mixtape">
@@ -38,6 +40,7 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
             <NavItem name="2026 Mixtape" href="#2026-mixtape" />
             <NavItem name="Side A" href="#side-a" />
             <NavItem name="Side B" href="#side-b" />
+            <NavItem name="Epilogue" href="#epilogue" />
         </NavSection>
     </Fragment>
 
@@ -49,6 +52,9 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
                     <div class="covers">
                         <img src="/images/playlists/2026-mixtape/cover-a-side.jpg" alt="" data-lightbox="1" />
                         <img src="/images/playlists/2026-mixtape/cover-b-side.jpg" alt="" data-lightbox="1" />
+                    </div>
+                    <div class="reactions">
+                        <Reactions iid="37318" />
                     </div>
                     <p>
                         Welcome to my <strong>2026 Mixtape</strong>! This is a tradition I do annually where I
@@ -236,20 +242,18 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
                         cover="/images/playlists/2026-mixtape/covers/respite.jpg"
                     >
                         <p>
-                            This part of the mixtape (tracks 5 to 11) are all about the rocky period I went
+                            This part of the mixtape (tracks 5 to 11) is all about the rocky period I went
                             through at the end of 2025 and during the first quarter of 2026.
                         </p>
                         <p>
                             I went through a lot of change towards the end of 2025 and spent a lot of time
                             working out who I was, and unfortunately part of that was realising that the
                             person I thought I'd spend the rest of my life with was actually treating me
-                            really badly and constantly dragging me down.
+                            terribly and constantly dragging me down.
                         </p>
                         <p>
-                            There was an initial month or so where I started being more independent again,
-                            reaching out to new friends and trying to rekindle the friendships I was losing my
-                            grip on. My partner and I gradually grew further and further apart, quietly at
-                            first, but eventually it was clear to me what was happening.
+                            My partner and I gradually grew further and further apart, quietly at first, but
+                            eventually it was clear to me what was happening.
                         </p>
                         <p>
                             This song represents a lot of those feelings with drifting apart, having one final
@@ -300,7 +304,9 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
                         title="Opal Rain (feat. theoneGalen)"
                         artist="Jensen Stiles & namiimaa"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>...</p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={10}
                         title="Lavender Garden (feat. Feather)"
@@ -343,25 +349,76 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
                         title="Good Time"
                         artist="Fox Stevenson"
                         cover="/images/playlists/2026-mixtape/covers/good-time.jpg"
-                    />
+                    >
+                        <p>
+                            I got hooked on this song when a friend of mine included it in his DJ set one
+                            time. I love Fox Stevenson's music but hadn't listened to much of his discography
+                            at this point, so to have a friend inadvertently introduce me to one of his songs
+                            I hadn't heard before that turned out to be one of my favourites was awesome!
+                            <Emoticon src="/images/emoticons/turtle.svg" />
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={13}
                         title="Another Another Realm"
                         artist="Faulty, John Kenza & Koa"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>
+                            This is a remake of
+                            <Hyperlink href="https://www.youtube.com/watch?v=_hiv54ysKDY">
+                                one of my favourite songs
+                            </Hyperlink>
+                            from the first Ponies at Dawn album I'd ever listened to, so I was insanely hyped
+                            to hear it live for the first time during the release party!
+                        </p>
+                        <p>
+                            It took the original song and built on top of it in a way I never expected with
+                            vocals that just work so well, and of course the Pinkie Pie vocal chops.
+                        </p>
+                        <p>
+                            Weirdly, even though this came out a few days before the new year in 2025, I feel
+                            like the moment when I first listened to this song is where I draw the dividing
+                            line between 2025 and 2026.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={14}
                         title="confidence (feat. all my pony fellas)"
                         artist="GrieferPig"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>
+                            This song was more of a silly inclusion to the mixtape to be honest, and it does
+                            just turn into nonsense towards then end, but I still love it and it's my mixtape
+                            so I can do whatever I want!
+                        </p>
+                        <p>
+                            I also think it's quite impressive they managed to fit
+                            <span style="word-break: break-all;">
+                                "pneumonoultramicroscopicsilicovolcanoconiosis"
+                            </span>
+                            into the lyrics, even if it doesn't make sense.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={15}
                         title="tomodachi life"
                         artist="Faulty & Koa"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>This song is for all the long nights spent on Discord with my friends.</p>
+                        <p>
+                            We all pretty regularly hang out in voice chat together and either yap about
+                            random stuff, play games, or just sit quietly while we each do our own thing. It's
+                            usually my favourite part of the day, even when it's just a couple of us around,
+                            and I love that we can all chill together whenever we want like that.
+                        </p>
+                        <p>
+                            Through all the ups and downs of life, I always know we'll come back online
+                            together eventually, and I cherish that so much.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={16}
                         title="BIRDBRAIN (with OK Glass)"
@@ -378,13 +435,42 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
                         title="Seabell, Starshine"
                         artist="replacer"
                         cover="/images/playlists/2026-mixtape/covers/seabell-starshine.jpg"
-                    />
+                    >
+                        <p>...</p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={18}
                         title="Decisions"
                         artist="Andrei Castañon"
                         cover="/images/playlists/2026-mixtape/covers/paralives.jpg"
-                    />
+                    >
+                        <p>
+                            <Hyperlink href="https://www.paralives.com/">Paralives</Hyperlink> is a game I
+                            watched go from its first little tech demo, through growing and getting hugely
+                            popular during development, all the way into its early access release.
+                        </p>
+                        <p>
+                            It's a great life simulation game, but the thing I love about it most is the
+                            journey it sent me down.
+                        </p>
+                        <p>
+                            Not long after release I made a small mod called
+                            <Hyperlink href="https://steamcommunity.com/sharedfiles/filedetails/?id=3733499728">
+                                Colourful Emotions
+                            </Hyperlink>
+                            using the in-game tools, which you've probably seen on the workshop or even have
+                            installed if you play the game - at least 60,000 people at the time of writing do.
+                        </p>
+                        <p>
+                            This was the second thing I'd ever released publicly, and even though it was small
+                            and only took me an hour or so to put together, the feeling of having that many
+                            people use something I'd made was overwhelming in the best way possible.
+                        </p>
+                        <p>
+                            It was a huge step in giving me the confidence to keep making more things this
+                            year and to believe in myself that the things I make really do have value.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={19}
                         title="Big Walk Theme (Jumping Voices)"
@@ -436,7 +522,25 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
                         title="Trotting"
                         artist="SyLv~r"
                         cover="/images/playlists/2026-mixtape/covers/respite.jpg"
-                    />
+                    >
+                        <p></p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={21}
+                        title="Isn't She Lovely"
+                        artist="Stevie Wonder"
+                        cover="/images/playlists/2026-mixtape/covers/isnt-she-lovely.jpg"
+                    >
+                        <p>
+                            I'll be honest, this one is here because of The Amazing Digital Circus, but it's
+                            mainly because I now associate it with the whole experience of watching the final
+                            episode together with my friends at the cinema.
+                        </p>
+                        <p>
+                            That whole day was amazing and I was so happy I got to do it, but being able to do
+                            it with all of my closest friends was what made it perfect.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={22}
                         title="Umbrella Beach"
@@ -619,13 +723,40 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
                         title="Where We Belong"
                         artist="Turquoise Splash & John Kenza"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>
+                            This was an amazing finale for Ponies at Dawn: Fusion and I originally wanted to
+                            put this as the last song of the mixtape, but I decided to move things around and
+                            it didn't end up fitting very well.
+                        </p>
+                        <p>
+                            It absolutely deserves its spot here though, it feels like a celebration of the
+                            MLP fandom and everything it's become, even though it's been over half a decade
+                            since the show finished and a long time since the supposed "golden era" of the
+                            fandom.
+                        </p>
+                        <p>
+                            As someone who properly joined the fandom more recently in 2024, the song holds
+                            the same energy as I feel towards the community now, with plenty of wonderful,
+                            kind, and dedicated people all sharing a love of colourful cartoon ponies
+                            together.
+                        </p>
+                        <p>
+                            It's a fandom I'm proud to be part of and it feels like my home, and that's
+                            something I'll always celebrate.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={13}
                         title="Peace Be Still"
                         artist="Maddie Tourmaline"
                         cover="/images/playlists/2026-mixtape/covers/to-the-stars.jpg"
-                    />
+                    >
+                        <p>
+                            With all the craziness going on and amongst all the ups and downs, it's always
+                            worth remembering to take things easy when you need it and be kind to yourself.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={14}
                         title="Grand Waltz Brillante (piano solo)"
@@ -642,22 +773,58 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
                         </p>
                         <p>
                             I think this song has a lot more personal meaning to me than anything, being like
-                            the end of a book and a closing of a long chapter of my life, leaving space for
-                            whatever is to come next.
+                            the ending of a long chapter of my life that's finally come to a close.
+                        </p>
+                        <p>
+                            The only question left is where I'll go next, but I suppose we'll discover that
+                            together.
                         </p>
                     </TrackListEntry>
                 </div>
             </Flow>
         </Paper>
         <Paper>
+            <PaperTitle el="h2" title="Epilogue" />
             <Flow>
                 <p>
                     Hey! I really hope you enjoyed listening to my mixtape this year. I love making these so
-                    much and it's become such a fun tradition for me now, one I hope to carry on long into the
+                    much and it's become such a fun tradition for me now, one I want to carry on long into the
                     future.
+                </p>
+                <p>
+                    I hope this inspires you to make something for yourself, be it a playlist like this or
+                    something completely different. It doesn't have to be "good", don't worry about it being
+                    "too cringe", just let your true self shine through and be proud of what you make.
+                </p>
+                <p>
+                    Music has always been important to me for capturing moments and feelings that I wouldn't
+                    be able to in any other way, and in an age where we seem to be losing sight of what
+                    creativity really means I think it's more important than ever to celebrate the things that
+                    make us all human.
+                </p>
+                <p>
+                    Make a world that you want to live in and fill it with as much hope, creativity, and
+                    kindness as you'd like - even if that world is just for you and a small handful of
+                    friends.
+                </p>
+                <p>
+                    Thank you for coming with me along this small part of my journey. It's been a wild ride so
+                    far and I can't wait to find out what comes next.
+                </p>
+                <p>
+                    <b>&ndash; Paperbark &hearts;</b>
                 </p>
             </Flow>
         </Paper>
+        <div class="reactions-container">
+            <StickyNote color="yellow">
+                <Flow>
+                    <div class="reactions">
+                        <Reactions settings={{ theme: "outline", theme_color: "rgb(0, 0, 0)" }} iid="37318" />
+                    </div>
+                </Flow>
+            </StickyNote>
+        </div>
     </Fragment>
 </ContentPage>
 
@@ -796,5 +963,21 @@ import Hyperlink from "$components/elements/text/Hyperlink.astro";
     .track-list {
         display: flex;
         flex-direction: column;
+    }
+
+    .reactions-container {
+        min-width: 10rem;
+        max-width: 18.5rem;
+        align-self: center;
+
+        text-align: center;
+    }
+
+    .reactions {
+        --flow-gap: 0.25rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 </style>
