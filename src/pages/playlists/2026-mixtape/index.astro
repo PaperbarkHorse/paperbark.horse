@@ -17,8 +17,7 @@ import StickyNote from "$components/containers/StickyNote.astro";
 <ContentPage title="2026 Mixtape">
     <Fragment slot="head">
         <meta property="og:title" content="2026 Mixtape" />
-        <!-- TODO -->
-        <meta property="og:description" content="" />
+        <meta property="og:description" content="My favourite and most influential songs from 2026!" />
         <meta
             property="og:image"
             content={new URL("/images/playlists/2026-mixtape/cover-a-side.jpg", Astro.url)}
@@ -62,15 +61,25 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         all into a playlist that would (usually, in theory) fit on a cassette tape!
                     </p>
                     <p>
-                        This year's mixtape is split into two halves: <strong>Side A</strong> is the main
-                        portion of the playlist, and the part I spent the most time on, while
-                        <strong>Side B</strong> is a handful of extra songs that I still wanted to include but
-                        couldn't fit nicely in the first half.
+                        This year's mixtape is very personal and tells some of the story of the things I've
+                        been though since the end of 2025, so I decided to write a little about each song as
+                        well, including why I chose them, some extra context about them, and what they mean to
+                        me.
                     </p>
                     <p>
-                        You should start with <strong>Side A</strong>, then move on to <strong>Side B</strong>
-                        if you'd like to listen to more. <strong>Side A</strong> is the most important half of
-                        the mixtape.
+                        You don't have to read through it all of course, it should be just as enjoyable
+                        without my commentary, but it there if you're interested in any of it.
+                    </p>
+                    <p>
+                        The mixtape is split into two halves: <strong>Side A</strong> and
+                        <strong>Side B</strong>. The first half is the main portion of the playlist, and the
+                        part I spent the most time on, having been curated throughout the course of the year.
+                        Side B consists of a handful of extra songs which I still wanted to include but
+                        couldn't fit into the time constraints of Side A.
+                    </p>
+                    <p>
+                        You should start with <strong>Side A</strong> as it is the most important half, then
+                        move on to <strong>Side B</strong> if you'd like to listen to more.
                     </p>
                     <p>
                         I recommend listening through each side in order
@@ -79,10 +88,8 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         place to take a break is after <strong>Side A</strong> is finished.
                     </p>
                     <p>
-                        I've also written a little about each song and why I chose to include them, which
-                        you're welcome to read through as you listen. You don't have to of course, it should
-                        be just as enjoyable without my commentary, but it'll give you some more context if
-                        you're interested.
+                        Both halves are available as separate YouTube playlists which you can find linked
+                        below.
                     </p>
                     <p>I hope you enjoy the mixtape!</p>
                 </Flow>
@@ -145,10 +152,9 @@ import StickyNote from "$components/containers/StickyNote.astro";
                                 <td>1hr 35mins</td>
                             </tr>
                             <tr>
-                                <th>Created</th>
+                                <th>Released</th>
                                 <td>
-                                    <!-- TODO -->
-                                    <time datetime="2026-12-31">31 December 2026</time>
+                                    <time datetime="2026-12-19">19th December 2026</time>
                                 </td>
                             </tr>
                         </table>
@@ -160,8 +166,6 @@ import StickyNote from "$components/containers/StickyNote.astro";
                                 Listen on YouTube
                             </ArrowButton>
                         </div>
-                        <!-- TODO -->
-                        <Reactions iid="" />
                     </div>
                 </div>
 
@@ -199,7 +203,26 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         title="Up All Night"
                         artist="Meltt"
                         cover="/images/playlists/2026-mixtape/covers/up-all-night.jpg"
-                    />
+                    >
+                        <p>
+                            There were so many good songs on this album it was really difficult to pick just
+                            one, but "Up All Night" felt like it fit really nicely here.
+                        </p>
+                        <p>
+                            I found Meltt a few years ago through a community-made level for the game
+                            Soundodger 2 of their song "Love Again", and I've kept up with their new releases
+                            ever since. I love putting their songs on at full volume and just
+                            <em>feeling it</em>, they're all so rich and full without being overwhelming, it's
+                            a balance I haven't found many songs hit perfectly like this for me.
+                        </p>
+                        <p>
+                            My personal favourite of theirs,
+                            <Hyperlink href="https://music.youtube.com/watch?v=F45AgTvTq_4">
+                                "Blossoms"
+                            </Hyperlink>
+                            , is well worth a listen if you haven't heard it before!
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={3}
                         title="Bart Trip"
@@ -225,7 +248,7 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         <p>
                             It's an incredibly good song even though it was made as a joke, and I find it so
                             impressive that almost all of the instruments she used are made from samples taken
-                            out of that video. I really hope she uses some of them again in future songs,{" "}
+                            out of that video. I really hope she uses some of them again in future songs,
                             <em>they sound so freaking good!</em>
                         </p>
                     </TrackListEntry>
@@ -234,7 +257,22 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         title="Beautiful in French (feat. Canto Acrylic)"
                         artist="SpinScissor"
                         cover="/images/playlists/2026-mixtape/covers/respite.jpg"
-                    />
+                    >
+                        <p>
+                            The vocals on this song are incredible, it's another one I'll always turn up to
+                            100% and just <em>properly listen to</em>.
+                        </p>
+                        <p>
+                            You'll probably notice a lot of songs in the mixtape this year are from the same
+                            two albums: Fusion, and Respite. Both of these are compilation albums from
+                            <Hyperlink href="https://poniesatdawn.bandcamp.com/album/respite">
+                                Ponies at Dawn
+                            </Hyperlink>
+                            of songs made by the My Little Pony fandom! If you're interested in discovering
+                            more pony music, it's a great place to look, and a project I'm always happy to
+                            give my support to!
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={5}
                         title="Dance Alone"
@@ -246,19 +284,16 @@ import StickyNote from "$components/containers/StickyNote.astro";
                             through at the end of 2025 and during the first quarter of 2026.
                         </p>
                         <p>
-                            I went through a lot of change towards the end of 2025 and spent a lot of time
-                            working out who I was, and unfortunately part of that was realising that the
-                            person I thought I'd spend the rest of my life with was actually treating me
-                            terribly and constantly dragging me down.
+                            I spent a lot of time last year finding out who I was, and I was becoming a
+                            stronger and more confident person through it. Unfortunately, it led me to
+                            realising that my partner, the person I honestly expected to spend the rest of my
+                            life with, was doing nothing but dragging me down and treating me like shit all
+                            the time.
                         </p>
                         <p>
-                            My partner and I gradually grew further and further apart, quietly at first, but
-                            eventually it was clear to me what was happening.
-                        </p>
-                        <p>
-                            This song represents a lot of those feelings with drifting apart, having one final
-                            "hurrah" towards the end, then everything finally breaking down - leading into the
-                            rest of the mixtape.
+                            This song feels like it mirrors that with us gradually drifting apart, making the
+                            most of what little was left, then having one final "hurrah" together before it
+                            all eventually fell apart.
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -270,8 +305,7 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         <p>
                             This is a song from quite a while ago but one that became relevant to me again
                             this year. I rediscovered it while playing osu! with a few friends, something we
-                            hadn't done properly together in quite a few years, and something about it just
-                            resonated with me.
+                            hadn't done properly together in quite a few years.
                         </p>
                         <p>
                             I used to listen to a lot songs like this during the 2012 era of the internet back
@@ -285,7 +319,15 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         artist="Soren Ember"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
                     >
-                        <p>...</p>
+                        <p>
+                            I suppose I had to include an obligatory breakup song this year given what
+                            happened between me and my ex partner.
+                        </p>
+                        <p>
+                            I had so many complex emotions around the whole situation, and to an extent still
+                            do, feeling like I'd made all the right choices but still hurting so deeply at my
+                            core from losing someone I thought I cared about.
+                        </p>
                     </TrackListEntry>
                     <TrackListEntry
                         number={8}
@@ -294,9 +336,26 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         cover="/images/playlists/2026-mixtape/covers/respite.jpg"
                     >
                         <p>
-                            "Lay Down" is my favourite song of this year. Replacer is already one of my
-                            favourite artists as is, but Feather's incredible vocals on this one just brings
-                            it over and above anything else.
+                            "Lay Down" is probably my favourite song of this year. Replacer is already one of
+                            my favourite artists, but Feather's incredible vocals on this one just brings it
+                            over and above everything else.
+                        </p>
+                        <p>
+                            In the first couple months of this year I was stuck in such a rut, feeling like my
+                            entire life had been upended and dismantled with not only the breakup, but also
+                            the effects it had on my entire friend group since we were all so deeply intwined
+                            in it.
+                        </p>
+                        <p>
+                            The person who supposedly loved me had been destroying me from the inside out for
+                            so long, clawing me down while I was trying to make things better for myself, and
+                            by the time it was over I felt so helpless and alone it was hard to see a way out
+                            of it.
+                        </p>
+                        <p>
+                            This song, for me, is all of the conflict between being held back while still
+                            wanting to push forwards and make things better, knowing now that they were never
+                            the person I thought they were.
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -305,7 +364,20 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         artist="Jensen Stiles & namiimaa"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
                     >
-                        <p>...</p>
+                        <p>
+                            "Opal Rain" represents my emergence from the rut, peeking out from the dark as a
+                            new and changed person. The self-discovery I did last year didn't ever end, it
+                            carried on and I was stronger and more determined than ever before. I found
+                            someone inside of me who I needed to set free - someone with kindness and
+                            happiness in their heart who just wanted to make the world a nicer place for the
+                            people around them.
+                        </p>
+                        <p>
+                            I decided to completely change my online identity around March, because I wasn't
+                            always called Paperbark! The way I represented myself didn't fit who I was
+                            anymore, so it made sense for me to change it and show my true self to the world
+                            instead, and I'm so much happier for it.
+                        </p>
                     </TrackListEntry>
                     <TrackListEntry
                         number={10}
@@ -314,17 +386,17 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         cover="/images/playlists/2026-mixtape/covers/respite.jpg"
                     >
                         <p>
-                            During the worst times of my life, I often find that some of the most unexpected
+                            It's often during the worst times of my life that I find the most unexpected
                             things blossom out of it. This time, it was rediscovering and rekindling the
                             relationships I had with my friends which had become so strained over time. Now
-                            that I was no longer beholden to someone who was keeping me down, I could let them
-                            truly flourish again, becoming something so much stronger than they ever were
-                            before.
+                            that I was no longer beholden to someone who was forcing me away from them, I
+                            could let my friendships truly flourish again, becoming something so much stronger
+                            than they ever were before.
                         </p>
                         <p>
                             This song represents the moment I finally realised I was out on the other side,
-                            reuniting with friends who I'd felt I'd lost even though they were still there the
-                            whole time. We got to rediscover each other, fresh and as new happier people,
+                            reuniting with friends who I felt I'd lost, even though they were there with me
+                            whole time. We got to rediscover each other, fresh and as new, happier people,
                             ready to start making memories together again.
                         </p>
                     </TrackListEntry>
@@ -340,8 +412,9 @@ import StickyNote from "$components/containers/StickyNote.astro";
                             friends along for the ride with me.
                         </p>
                         <p>
-                            I love how unapologetically happy and bright this song is, and I adore the vocal
-                            chops Foozogz used in it.
+                            "Rainbow Kirin" is so unapologetically happy and bright, and the vocal chops give
+                            it so much charm. I see this song as the start of a new, happier life where I'm
+                            free to be who I wanna be without fear of anything holding me back anymore.
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -351,10 +424,14 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         cover="/images/playlists/2026-mixtape/covers/good-time.jpg"
                     >
                         <p>
-                            I got hooked on this song when a friend of mine included it in his DJ set one
-                            time. I love Fox Stevenson's music but hadn't listened to much of his discography
-                            at this point, so to have a friend inadvertently introduce me to one of his songs
-                            I hadn't heard before that turned out to be one of my favourites was awesome!
+                            I got hooked on this song when a friend of mine included it in a DJ set he did for
+                            an online Pony Town event.
+                        </p>
+                        <p>
+                            I love Fox Stevenson's music but hadn't listened to much of his discography at
+                            this point in time, so to have a friend inadvertently introduce me to one of his
+                            songs I hadn't heard before that turned out to be one of my favourites was
+                            awesome!
                             <Emoticon src="/images/emoticons/turtle.svg" />
                         </p>
                     </TrackListEntry>
@@ -374,12 +451,13 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         </p>
                         <p>
                             It took the original song and built on top of it in a way I never expected with
-                            vocals that just work so well, and of course the Pinkie Pie vocal chops.
+                            vocals that just work so well, and of course the Pinkie Pie vocal chops in there
+                            too.
                         </p>
                         <p>
                             Weirdly, even though this came out a few days before the new year in 2025, I feel
-                            like the moment when I first listened to this song is where I draw the dividing
-                            line between 2025 and 2026.
+                            like the moment I first listened to this song is where I draw the dividing line
+                            between 2025 and 2026 rather than New Year's.
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -400,6 +478,7 @@ import StickyNote from "$components/containers/StickyNote.astro";
                             </span>
                             into the lyrics, even if it doesn't make sense.
                         </p>
+                        <p>Sometimes you just need some silliness and whimsy in your music!</p>
                     </TrackListEntry>
                     <TrackListEntry
                         number={15}
@@ -411,12 +490,12 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         <p>
                             We all pretty regularly hang out in voice chat together and either yap about
                             random stuff, play games, or just sit quietly while we each do our own thing. It's
-                            usually my favourite part of the day, even when it's just a couple of us around,
+                            usually my favourite part of the day, even when it's only a couple of us around,
                             and I love that we can all chill together whenever we want like that.
                         </p>
                         <p>
                             Through all the ups and downs of life, I always know we'll come back online
-                            together eventually, and I cherish that so much.
+                            together, and I cherish that feeling so much.
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -427,7 +506,21 @@ import StickyNote from "$components/containers/StickyNote.astro";
                     >
                         <p>
                             "BIRDBRAIN" was my first proper introduction to vocaloid, thanks to one of my
-                            close friends who got me into it!
+                            close friends who got me into it! I never expected to like it in all honesty but I
+                            love Jamie Paige's music so much now, plus a whole host of other artists who use
+                            vocaloid.
+                        </p>
+                        <p>
+                            There were so many other songs in this genre I wanted to include but just didn't
+                            have space for in the mixtape. Maybe next time!
+                        </p>
+                        <p>
+                            Also, that same friend sent me a huge list of other vocaloid songs ages ago which
+                            I still need to listen to -
+                            <em>
+                                I'm sorry I haven't finished it yet but at least I'm like a third of the way
+                                through now so I'm making progress!
+                            </em>
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -436,7 +529,19 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         artist="replacer"
                         cover="/images/playlists/2026-mixtape/covers/seabell-starshine.jpg"
                     >
-                        <p>...</p>
+                        <p>
+                            Another song from replacer, and one that definitely deserves more love in my
+                            opinion!
+                        </p>
+                        <p>
+                            I love how soft and comfy a lot of replacer's songs feel, it's like being snuggled
+                            in a warm blanket but in music form.
+                        </p>
+                        <p>
+                            I especially love the final chorus towards the end of this song when the really
+                            deep bassy synth comes in, and it takes over but doesn't overwhelm anything, it's
+                            lovely.
+                        </p>
                     </TrackListEntry>
                     <TrackListEntry
                         number={18}
@@ -451,7 +556,7 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         </p>
                         <p>
                             It's a great life simulation game, but the thing I love about it most is the
-                            journey it sent me down.
+                            unexpected journey it sent me down.
                         </p>
                         <p>
                             Not long after release I made a small mod called
@@ -514,7 +619,8 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         </p>
                         <p>
                             Big Walk will always have a special place in my heart and sits firmly as one of
-                            the few games which have genuinely changed my life.
+                            the few games which have genuinely changed my life and made me appreciate the
+                            smaller moments so much more.
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -523,7 +629,17 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         artist="SyLv~r"
                         cover="/images/playlists/2026-mixtape/covers/respite.jpg"
                     >
-                        <p></p>
+                        <p>
+                            It should be pretty obvious by now that I love My Little Pony. Re-watching
+                            episodes of Friendship is Magic has helped get me through so many tough times,
+                            giving me an escape whenever I need it and letting me just enjoy something
+                            lighthearted for a while.
+                        </p>
+                        <p>
+                            The show and the community surrounding it have made such a positive impact on my
+                            life, especially over the last two years, and this song matches the carefree
+                            feeling for me of just enjoying the cartoon horses and their silly antics.
+                        </p>
                     </TrackListEntry>
                     <TrackListEntry
                         number={21}
@@ -537,8 +653,9 @@ import StickyNote from "$components/containers/StickyNote.astro";
                             episode together with my friends at the cinema.
                         </p>
                         <p>
-                            That whole day was amazing and I was so happy I got to do it, but being able to do
-                            it with all of my closest friends was what made it perfect.
+                            That whole day was amazing and I was so happy I got to do it, but being able to
+                            experience it with all of my closest friends was what made it perfect - that's
+                            what cemented this song a spot on my mixtape this year.
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -546,20 +663,77 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         title="Umbrella Beach"
                         artist="Owl City"
                         cover="/images/playlists/2026-mixtape/covers/umbrella-beach.jpg"
-                    />
+                    >
+                        <p>
+                            This is another song I found because of osu! many years ago, and I'll always
+                            associate it with the times I played that game with my friends.
+                        </p>
+                        <p>
+                            It's a reminder that my "home" is with my friends and with the people who care
+                            about me.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={23}
                         title="Brony Heaven (feat. Brittney Ackerman)"
                         artist="John Kenza"
                         cover="/images/playlists/2026-mixtape/covers/respite.jpg"
-                    />
+                    >
+                        <p>
+                            I've lost a lot of things and a lot of people I've cared about in recent years,
+                            and the MLP fandom definitely has too.
+                        </p>
+                        <p>
+                            This song never fails to make me break down in tears and always hurts so much to
+                            listen to. It hits right where I'm most vulnerable, because the thought of losing
+                            the people closest to me or being the one passing on scares me so much, and I know
+                            it's inevitable that someday I'll be forced to deal with all of that.
+                        </p>
+                        <p>
+                            It almost feels like a brief look into my future at the end of my life, whenever
+                            that happens to be, laying there with a pony plushie in my arms for one final time
+                            surrounded by the people who love me and no doubt looking back on everything the
+                            fandom's done for me and the wonderful experiences I've had along the way.
+                        </p>
+                        <p>
+                            To be honest it's probably not a song many other people would relate to as much as
+                            I do, and a lot of people would just cringe listening to it, but it hits very
+                            close to home for me and that's why I find it so special.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={24}
                         title="Foothold 2026"
                         artist="Maddie Tourmaline"
                         cover="/images/playlists/2026-mixtape/covers/foothold.jpg"
-                    />
+                    >
+                        <p>
+                            All things come to an end eventually. For many the journey is already over, but
+                            for us, there's still so much out there just waiting to be experienced.
+                        </p>
+                        <p>
+                            Learn to love yourself for who you are and show it to the world. Find the new
+                            friends you haven't met yet and cherish those people who care about you most, and
+                            experience it all together.
+                        </p>
+                        <p>I don't think I could've ended the mixtape on a more perfect song than this.</p>
+                    </TrackListEntry>
                 </div>
+            </Flow>
+        </Paper>
+
+        <Paper>
+            <Flow>
+                <p>...And that's the end of Side A!</p>
+                <p>
+                    If this is where you're leaving me for now, thank you. I wrote a little parting message in
+                    the <Hyperlink href="#epilogue">epilogue</Hyperlink> if you'd like to read it before you
+                    go.
+                </p>
+                <p>
+                    Otherwise, if you'd like to stay with me a little while longer, you're welcome to flip
+                    over the cassette and hit play on Side B!
+                </p>
             </Flow>
         </Paper>
 
@@ -581,13 +755,12 @@ import StickyNote from "$components/containers/StickyNote.astro";
                             </tr>
                             <tr>
                                 <th>Duration</th>
-                                <td>52mins</td>
+                                <td>52 mins</td>
                             </tr>
                             <tr>
-                                <th>Created</th>
+                                <th>Released</th>
                                 <td>
-                                    <!-- TODO -->
-                                    <time datetime="2026-12-31">31 December 2026</time>
+                                    <time datetime="2026-12-19">19th December 2026</time>
                                 </td>
                             </tr>
                         </table>
@@ -607,7 +780,18 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         title="Parallel Lines (feat. KawaiiSavage)"
                         artist="Cloudscapes"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>
+                            I actually got to hear this song a little while before it released publicly, but
+                            it didn't start to resonate with me until much more recently.
+                        </p>
+                        <p>
+                            This would've slotted into Side A somewhere between tracks 7 to 10, but there
+                            ended up being other songs that worked better for telling the story. It's still
+                            very relevant to me and everything that went on with my ex partner though, so
+                            being the opener for Side B feels like a good compromise.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={2}
                         title="Garden of Hopes and Dreams"
@@ -649,25 +833,62 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         title="Cure"
                         artist="Twilike Wonder & SpinScissor"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>
+                            This song has such "Owl City" vibes to it, and I absolutely love the vocal chops
+                            that were used in it! I listened to this one quite a lot when it came out and it
+                            sits in quite a few of my other playlists too, so I definitely wanted to feature
+                            it here.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={5}
                         title="Crosswired (feat. SaxN3ko)"
                         artist="Maerstrom"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>
+                            This is another song I originally earmarked for Side A but had to move, it
+                            would've been track 11 where "Rainbow Kirin" now is.
+                        </p>
+                        <p>
+                            I was quite surprised to see this one near the top of the list for my most
+                            listened songs of the year, I didn't realise just how many times I put it on
+                            repeat!
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={6}
                         title="Running Sky"
                         artist="Toby Fox"
                         cover="/images/playlists/2026-mixtape/covers/deltarune-chapter-5.jpg"
-                    />
+                    >
+                        <p>More Deltarune!!!</p>
+                        <p>
+                            I don't know how Toby Fox does it,
+                            <em>all of the songs in this chapter are so freaking good!</em>
+                        </p>
+                        <p>
+                            I remember playing through Chapter 5 and getting to the part where this song plays
+                            and genuinely getting chills because I immediately knew I loved this song.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={7}
                         title="Dandelion's Dream"
                         artist="Silvery SKY & Coco Tundra"
                         cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
-                    />
+                    >
+                        <p>
+                            I seem to have quite an eclectic taste in music, and "Dandelion's Dream" is the
+                            epitome of that for this year's mixtape.
+                        </p>
+                        <p>
+                            I have a real soft spot for songs that do weird, different things, and it's nice
+                            to have something like this that's so intricate yet calm and chilled out at the
+                            same time.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={8}
                         title="The World Becomes Flesh"
@@ -684,7 +905,10 @@ import StickyNote from "$components/containers/StickyNote.astro";
                             complex, and the vocal chops tickle my brain in a way that not many songs do.
                         </p>
                         <p>
-                            <em>(I'm such a sucker for vocal chops like this, you have no idea)</em>
+                            <em>
+                                (I'm such a sucker for vocal chops like this, but you could probably tell that
+                                at this point)
+                            </em>
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -711,13 +935,33 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         title="In Good Time"
                         artist="Meltt"
                         cover="/images/playlists/2026-mixtape/covers/in-good-time.jpg"
-                    />
+                    >
+                        <p>
+                            In an alternate universe, this would've been the end of Side A. I'd planned for it
+                            to be the finale since very early on in the year (since I've been working on this
+                            mixtape throughout the entirety of 2026), but over time it just didn't feel like
+                            the
+                            <em>right</em> way for me to end it anymore.
+                        </p>
+                        <p>It's still an excellent song though, and this whole album is really good.</p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={11}
                         title="YAS!"
                         artist="Fox Stevenson"
                         cover="/images/playlists/2026-mixtape/covers/yas.jpg"
-                    />
+                    >
+                        <p>
+                            Remember in Side A when I mentioned being introduced to a Fox Stevenson song
+                            through a friend's DJ set? Well, there were actually two songs it happened with in
+                            that set, and this is the other one!
+                        </p>
+                        <p>
+                            I had technically heard it before then because I listened to "Sunk Cost Fallacy"
+                            when it came out, but I never really gave it the credit it deserved until I heard
+                            it again in his set.
+                        </p>
+                    </TrackListEntry>
                     <TrackListEntry
                         number={12}
                         title="Where We Belong"
@@ -753,8 +997,13 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         cover="/images/playlists/2026-mixtape/covers/to-the-stars.jpg"
                     >
                         <p>
-                            With all the craziness going on and amongst all the ups and downs, it's always
-                            worth remembering to take things easy when you need it and be kind to yourself.
+                            With all the craziness going on, it's always worth remembering to take things easy
+                            and be gentle on yourself when you need it.
+                        </p>
+                        <p>
+                            I have a habit of ending my playlists with something super high energy or
+                            emotional, but this time... I think we should just relax together - enjoy our time
+                            here while we have it.
                         </p>
                     </TrackListEntry>
                     <TrackListEntry
@@ -764,8 +1013,8 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         cover="/images/playlists/2026-mixtape/covers/grand-waltz-brillante.jpg"
                     >
                         <p>
-                            Here it is, the final song of the playlist. This one is a callback to "At The End
-                            Of The Day", which I included as the finale of
+                            Here it is, the final song of the playlist. I included this one as a callback to
+                            "At The End Of The Day", which I included as the finale of
                             <Hyperlink href="/playlists/2025-mixtape">last year's mixtape</Hyperlink> - a song
                             I find to be full of sadness but with some hope still pushing through. This song
                             feels like a resolution to that, a gentle and relaxed ending that says "despite
@@ -773,11 +1022,8 @@ import StickyNote from "$components/containers/StickyNote.astro";
                         </p>
                         <p>
                             I think this song has a lot more personal meaning to me than anything, being like
-                            the ending of a long chapter of my life that's finally come to a close.
-                        </p>
-                        <p>
-                            The only question left is where I'll go next, but I suppose we'll discover that
-                            together.
+                            the ending of a long chapter of my life that's finally come to a close. The only
+                            question left is where I'll go next... but I suppose we'll discover that together.
                         </p>
                     </TrackListEntry>
                 </div>
@@ -808,8 +1054,8 @@ import StickyNote from "$components/containers/StickyNote.astro";
                     friends.
                 </p>
                 <p>
-                    Thank you for coming with me along this small part of my journey. It's been a wild ride so
-                    far and I can't wait to find out what comes next.
+                    Thank you for being with me on this small part of my journey. It's been a wild ride so far
+                    and I can't wait to find out what comes next.
                 </p>
                 <p>
                     <b>&ndash; Paperbark &hearts;</b>
