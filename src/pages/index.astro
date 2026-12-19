@@ -46,6 +46,7 @@ const buttonSnippet = `<a href="https://paperbark.horse" target="_blank" rel="no
             <NavItem name="Guestbook" href="https://paperbark.atabook.org/" />
         </NavSection>
         <NavSection name="Creations">
+            <NavItem name="Mods" href="/mods" />
             <NavItem name="OCs" href="/ocs" />
             <NavItem name="Playlists" href="/playlists" />
         </NavSection>
@@ -91,9 +92,9 @@ const buttonSnippet = `<a href="https://paperbark.horse" target="_blank" rel="no
                 <p>
                     Hey there, welcome to my website! This place is still a major work in progress, but I try
                     and add new stuff quite often. Feel free to take a look around, and if you'd like you can
-                    <Hyperlink href="https://paperbark.atabook.org/"
-                        >leave a message in my guestbook</Hyperlink
-                    >
+                    <Hyperlink href="https://paperbark.atabook.org/">
+                        leave a message in my guestbook
+                    </Hyperlink>
                     or <Hyperlink href="/socials">find me on my other socials</Hyperlink>!
                 </p>
                 <div class="reactions">
@@ -124,13 +125,11 @@ const buttonSnippet = `<a href="https://paperbark.horse" target="_blank" rel="no
         <Paper>
             <PaperTitle el="h2" title="The Noticeboard" />
             <div class="articles">
-                {
-                    posts.map((post) => (
-                        <div>
-                            <PostCard {post} embedded={true} />
-                        </div>
-                    ))
-                }
+                {posts.map((post) => (
+                    <div>
+                        <PostCard {post} embedded={true} />
+                    </div>
+                ))}
                 <div class="actions">
                     <ArrowButton href="/posts">Read more posts</ArrowButton>
                 </div>
@@ -144,7 +143,8 @@ const buttonSnippet = `<a href="https://paperbark.horse" target="_blank" rel="no
                     <center>
                         <a href="https://silversneasel.neocities.org/ponyring/main">
                             <b>
-                                PonyRing!<br />
+                                PonyRing!
+                                <br />
                                 <img
                                     src="https://silversneasel.neocities.org/pictures/ponyring/widget/g4-1.png"
                                     height="90"
@@ -160,8 +160,11 @@ const buttonSnippet = `<a href="https://paperbark.horse" target="_blank" rel="no
                 <div id="furryring">
                     <script
                         type="text/javascript"
-                        src="https://furryring.neocities.org/onionring-variables.js"></script>
-                    <script type="text/javascript" src="https://furryring.neocities.org/onionring-widget.js"
+                        src="https://furryring.neocities.org/onionring-variables.js"
+                    ></script>
+                    <script
+                        type="text/javascript"
+                        src="https://furryring.neocities.org/onionring-widget.js"
                     ></script>
                 </div>
             </div>
@@ -189,9 +192,9 @@ const buttonSnippet = `<a href="https://paperbark.horse" target="_blank" rel="no
                         </div>
                         <p>Hotlinking my 88x31 button is allowed!</p>
                         <p>
-                            Be sure to <Hyperlink href="https://paperbark.atabook.org/"
-                                >leave a message</Hyperlink
-                            > if you link back to my site, I'd love to see your website too and feature it here!
+                            Be sure to{" "}
+                            <Hyperlink href="https://paperbark.atabook.org/">leave a message</Hyperlink> if
+                            you link back to my site, I'd love to see your website too and feature it here!
                         </p>
                     </Flow>
                 </div>

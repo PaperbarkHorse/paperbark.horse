@@ -132,7 +132,7 @@
     margin-bottom: 0.5rem;
 
     > h1,
-    h2 {
+    > h2 {
         --paper-title-size: 1.8rem;
 
         width: fit-content;
@@ -173,6 +173,21 @@
 
         &[target="_blank"] {
             background-color: var(--highlighter-green);
+        }
+    }
+
+    > blockquote {
+        color: color-mix(in oklab, var(--paper-white), var(--text-black) 60%);
+        font-style: italic;
+
+        &::before {
+            content: open-quote;
+            padding-right: 0.1em;
+        }
+
+        &::after {
+            content: close-quote;
+            padding-left: 0.1em;
         }
     }
 }

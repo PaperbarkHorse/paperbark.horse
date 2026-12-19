@@ -1,0 +1,32 @@
+---
+import Paper from "$components/containers/Paper.astro";
+import PaperTitle from "$components/elements/text/PaperTitle.astro";
+import NavItem from "$components/navigation/NavItem.astro";
+import NavSection from "$components/navigation/NavSection.astro";
+import ContentPage from "$layouts/ContentPage.astro";
+---
+
+<ContentPage title="Lightbox Image Test">
+    <Fragment slot="navigation">
+        <NavSection name="Navigation">
+            <NavItem name="Home" href="/" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="main">
+        <Paper>
+            <PaperTitle el="h1" title="Image Test" />
+            <div style="display: flex; flex-direction: row; flex-wrap: wrap;">
+                {Array.from({ length: 50 }).map((_, i) => (
+                    <img
+                        src={`https://placedog.net/220/170?id=${i + 1}`}
+                        alt=""
+                        data-lightbox="dogs"
+                        data-lightbox-src={`https://placedog.net/880/680?id=${i + 1}`}
+                        data-lightbox-thumbnail={`https://placedog.net/100/100?id=${i + 1}`}
+                    />
+                ))}
+            </div>
+        </Paper>
+    </Fragment>
+</ContentPage>

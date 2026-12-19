@@ -26,6 +26,7 @@ import Reactions from "$components/elements/Reactions.astro";
     <Fragment slot="navigation">
         <NavSection name="Navigation">
             <NavItem name="Home" href="/" />
+            <NavItem name="Playlists" href="/playlists" />
         </NavSection>
     </Fragment>
 
@@ -41,7 +42,12 @@ import Reactions from "$components/elements/Reactions.astro";
             <PaperTitle el="h1" title="2025 Mixtape" />
             <Flow>
                 <div class="info">
-                    <img src="/images/playlists/2025-mixtape.jpg" alt="" class="cover-image" />
+                    <img
+                        src="/images/playlists/2025-mixtape.jpg"
+                        alt=""
+                        class="cover-image"
+                        data-lightbox=""
+                    />
                     <div class="details">
                         <table>
                             <tr>
@@ -54,7 +60,9 @@ import Reactions from "$components/elements/Reactions.astro";
                             </tr>
                             <tr>
                                 <th>Created</th>
-                                <td><time datetime="2025-12-31">31 December 2025</time></td>
+                                <td>
+                                    <time datetime="2025-12-31">31 December 2025</time>
+                                </td>
                             </tr>
                         </table>
                         <div class="links">
@@ -75,9 +83,11 @@ import Reactions from "$components/elements/Reactions.astro";
                     listened to this year.
                 </p>
                 <p>
-                    <strong>Note:</strong> this mixtape was made <Hyperlink href="/post/my-name-has-changed"
-                        >before I changed my name to Paperbark</Hyperlink
-                    >, hence why it's called "Quasar's Mixtape".
+                    <strong>Note:</strong> this mixtape was made{" "}
+                    <Hyperlink href="/post/my-name-has-changed">
+                        before I changed my name to Paperbark
+                    </Hyperlink>
+                    , hence why it's called "Quasar's Mixtape".
                 </p>
                 <ol class="track-list">
                     <li>
@@ -225,7 +235,12 @@ import Reactions from "$components/elements/Reactions.astro";
             <PaperTitle el="h1" title="B-Side" />
             <Flow>
                 <div class="info">
-                    <img src="/images/playlists/2025-mixtape-b-side.jpg" alt="" class="cover-image" />
+                    <img
+                        src="/images/playlists/2025-mixtape-b-side.jpg"
+                        alt=""
+                        class="cover-image"
+                        data-lightbox=""
+                    />
                     <div class="details">
                         <table>
                             <tr>
@@ -238,7 +253,9 @@ import Reactions from "$components/elements/Reactions.astro";
                             </tr>
                             <tr>
                                 <th>Created</th>
-                                <td><time datetime="2025-12-31">31 December 2025</time></td>
+                                <td>
+                                    <time datetime="2025-12-31">31 December 2025</time>
+                                </td>
                             </tr>
                         </table>
                         <div class="links">
@@ -326,7 +343,7 @@ import Reactions from "$components/elements/Reactions.astro";
 <style lang="scss">
     .info {
         display: grid;
-        grid-template-columns: 4fr 3fr;
+        grid-template-columns: 1fr 1fr;
         align-items: start;
 
         gap: 1rem;

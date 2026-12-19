@@ -1,0 +1,1239 @@
+---
+import Paper from "$components/containers/Paper.astro";
+import PaperTitle from "$components/elements/text/PaperTitle.astro";
+import NavSection from "$components/navigation/NavSection.astro";
+import NavItem from "$components/navigation/NavItem.astro";
+import ContentPage from "$layouts/ContentPage.astro";
+import ArrowButton from "$components/elements/buttons/ArrowButton.astro";
+import Flow from "$components/elements/text/Flow.astro";
+import Reactions from "$components/elements/Reactions.astro";
+import Polaroid from "$components/elements/images/Polaroid.astro";
+import TrackListEntry from "./_TrackListEntry.astro";
+import Hyperlink from "$components/elements/text/Hyperlink.astro";
+import Emoticon from "$components/elements/images/Emoticon.astro";
+import StickyNote from "$components/containers/StickyNote.astro";
+---
+
+<ContentPage title="2026 Mixtape">
+    <Fragment slot="head">
+        <meta property="og:title" content="2026 Mixtape" />
+        <meta property="og:description" content="My favourite and most influential songs from 2026!" />
+        <meta
+            property="og:image"
+            content={new URL("/images/playlists/2026-mixtape/cover-a-side.jpg", Astro.url)}
+        />
+        <meta property="og:url" content={Astro.url} />
+        <meta property="og:type" content="music.playlist" />
+        <meta property="music:creator" content={new URL("/", Astro.url)} />
+    </Fragment>
+
+    <Fragment slot="navigation">
+        <NavSection name="Navigation">
+            <NavItem name="Home" href="/" />
+            <NavItem name="Playlists" href="/playlists" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="contents">
+        <NavSection name="On This Page">
+            <NavItem name="2026 Mixtape" href="#2026-mixtape" />
+            <NavItem name="Side A" href="#side-a" />
+            <NavItem name="Side B" href="#side-b" />
+            <NavItem name="Epilogue" href="#epilogue" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="main">
+        <Paper>
+            <PaperTitle el="h1" title="2026 Mixtape" />
+            <div class="playlist-hero">
+                <Flow>
+                    <div class="covers">
+                        <img src="/images/playlists/2026-mixtape/cover-a-side.jpg" alt="" data-lightbox="1" />
+                        <img src="/images/playlists/2026-mixtape/cover-b-side.jpg" alt="" data-lightbox="1" />
+                    </div>
+                    <div class="reactions">
+                        <Reactions iid="37318" />
+                    </div>
+                    <p>
+                        Welcome to my <strong>2026 Mixtape</strong>! This is a tradition I do annually where I
+                        pick my favourite and most influential songs from throughout the year and compile them
+                        all into a playlist that would (usually, in theory) fit on a cassette tape!
+                    </p>
+                    <p>
+                        This year's mixtape is very personal to me and tells the story of some of the things
+                        I've been though since the end of 2025, so I decided to write a little about each song
+                        as well, including why I chose them, some extra context, and what they mean to me.
+                    </p>
+                    <p>
+                        You don't have to read through it if you don't want to of course, it should be just as
+                        enjoyable without my commentary, but it's there if you're interested.
+                    </p>
+                    <p>
+                        The mixtape is split into two halves: <strong>Side A</strong> and
+                        <strong>Side B</strong>. The first half is the main portion of the playlist, and the
+                        part I spent the most time on, having been curated throughout the course of the year.
+                        Side B consists of a handful of extra songs which I still wanted to include but
+                        couldn't fit into the time constraints of Side A.
+                    </p>
+                    <p>
+                        You should start with <strong>Side A</strong> as it is the most important half, then
+                        move on to <strong>Side B</strong> if you'd like to listen to more.
+                    </p>
+                    <p>
+                        I recommend listening through each side in order
+                        <strong>without shuffle</strong>, preferably in one sitting if you can, since every
+                        song leads into the next. If you're planning on listening to both sides, the best
+                        place to take a break is after <strong>Side A</strong> is finished.
+                    </p>
+                    <p>
+                        Both halves are available as separate YouTube playlists which you can find linked
+                        below.
+                    </p>
+                    <p>I hope you enjoy the mixtape!</p>
+                </Flow>
+            </div>
+        </Paper>
+
+        <Paper>
+            <div class="dedication">
+                <h2 class="title">Dedications</h2>
+                <Flow>
+                    <p>
+                        This mixtape is dedicated to all of my friends - the wonderful people I've met, those
+                        who we lost along the way, and to everyone who's been with me for the whole ride.
+                    </p>
+                    <p>
+                        I am forever grateful for the love, kindness, and support they give me, and the
+                        amazing memories we've all made together. I wouldn't be the person I am today without
+                        every single one of them.
+                    </p>
+                    <p>
+                        <b>&ndash; Paperbark &hearts;</b>
+                    </p>
+                </Flow>
+            </div>
+        </Paper>
+
+        <Paper>
+            <Flow>
+                <div class="in-loving-memory">
+                    <h2 id="in-loving-memory" class="title">
+                        In Loving Memory
+                    </h2>
+                    <div class="image">
+                        <Polaroid src="/images/playlists/2026-mixtape/rosie.jpg" angle="-4deg" />
+                    </div>
+                    <p class="name">Rosie</p>
+                    <p class="date">2012 - 2025</p>
+                </div>
+            </Flow>
+        </Paper>
+
+        <Paper>
+            <PaperTitle el="h2" title="Side A" />
+            <Flow>
+                <div class="info">
+                    <img
+                        src="/images/playlists/2026-mixtape/cover-a-side.jpg"
+                        alt=""
+                        class="cover-image"
+                        data-lightbox=""
+                    />
+                    <div class="details">
+                        <table>
+                            <tr>
+                                <th>Tracks</th>
+                                <td>24</td>
+                            </tr>
+                            <tr>
+                                <th>Duration</th>
+                                <td>1hr 35mins</td>
+                            </tr>
+                            <tr>
+                                <th>Released</th>
+                                <td>
+                                    <time datetime="2026-12-19">19th December 2026</time>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="links">
+                            <ArrowButton
+                                href="https://www.youtube.com/playlist?list=PLc34GDEyJpVQ"
+                                direction="none"
+                            >
+                                Listen on YouTube
+                            </ArrowButton>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="track-list">
+                    <TrackListEntry
+                        number={1}
+                        title="Into The Fray (Always)"
+                        artist="John Kenza & 4EverfreeBrony"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            This was the first song I picked out for the playlist, all the way back in
+                            December last year almost as soon as I'd finished making my previous mixtape, and
+                            I knew as soon as I heard it that I wanted it to be the opener for 2026.
+                        </p>
+                        <p>
+                            It's based on the My Little Pony: Friendship is Magic episode "Fall Weather
+                            Friends" (S01E13) where Applejack and Rainbow Dash are competing in the Running of
+                            the Leaves together, a race through the forest to clear all the autumn leaves off
+                            the trees.
+                        </p>
+                        <p>
+                            For me, this song perfectly encapsulates the energy I wanted to take into this
+                            year. I knew it'd be a year with lots of change, and I wanted to run into it
+                            head-first with my friends by my side, taking risks, trying new things, and
+                            enjoying the changes as they happened.
+                        </p>
+                        <p>
+                            This also ended up being my most listened to song this year, with over 200
+                            scrobbles on <Hyperlink href="https://paperbark.horse/lastfm">last.fm</Hyperlink>!
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={2}
+                        title="Up All Night"
+                        artist="Meltt"
+                        cover="/images/playlists/2026-mixtape/covers/up-all-night.jpg"
+                    >
+                        <p>
+                            There were so many good songs on this album it was really difficult to pick just
+                            one, but "Up All Night" felt like it fit really nicely here.
+                        </p>
+                        <p>
+                            I found Meltt a few years ago through a community-made level for the game
+                            Soundodger 2 of their song "Love Again", and I've kept up with their new releases
+                            ever since. I love putting their songs on at full volume and just
+                            <em>feeling it</em>, they're all so rich and full without being overwhelming, it's
+                            a balance I haven't found many songs hit perfectly like they do.
+                        </p>
+                        <p>
+                            My personal favourite of theirs,
+                            <Hyperlink href="https://music.youtube.com/watch?v=F45AgTvTq_4">
+                                "Blossoms"
+                            </Hyperlink>
+                            , is well worth a listen if you haven't heard it before too - I included it on my
+                            2024 mixtape.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={3}
+                        title="Bart Trip"
+                        artist="Vylet Pony"
+                        cover="/images/playlists/2026-mixtape/covers/bart-trip.jpg"
+                    >
+                        <blockquote>The joke of Bart Simpson (rude) is so clear to me now!</blockquote>
+                        <p>
+                            Vylet Pony is one of my favourite artists and her songs are always a staple of my
+                            playlists, so when I caught one of her livestreams where she was making this song
+                            I was hyped!
+                        </p>
+                        <p>
+                            I thought she was making a really heartfelt song at first, until I realised later
+                            that it was basically just the most well-made shitpost I'd ever heard. It was my
+                            introduction to the
+                            <Hyperlink href="https://www.youtube.com/watch?v=uXKoiJrEUtI">
+                                legendary ClickHole video
+                            </Hyperlink>
+                            about the joke of Bart Simpson (rude), and it opened my eyes to a joke I'd never
+                            truly understood before.
+                        </p>
+                        <p>
+                            It's an incredibly good song even though it was made just for fun, and I find it
+                            so impressive that almost all of the instruments she used are based on samples
+                            taken from the video. I really hope she uses some of them again in future songs,
+                            <em>they sound so freaking good!</em>
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={4}
+                        title="Beautiful in French (feat. Canto Acrylic)"
+                        artist="SpinScissor"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            The vocals on this song are incredible, it's another one I'll always turn up to
+                            100% and just <em>properly listen to</em>.
+                        </p>
+                        <p>
+                            You'll probably notice a lot of songs in the mixtape this year are from the same
+                            two albums: Fusion and Respite. Both of these are{" "}
+                            <Hyperlink href="https://poniesatdawn.bandcamp.com/album/respite">
+                                Ponies at Dawn
+                            </Hyperlink>
+                            albums, which are compilations of songs made by the My Little Pony community!
+                        </p>
+                        <p>
+                            If you're interested in discovering more pony music it's a great place to look,
+                            and a project I'm always happy to give my support to! Their compilation albums
+                            have introduced me to so many small artists from the fandom, a few of which ended
+                            up becoming some of my favourites.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={5}
+                        title="Dance Alone"
+                        artist="Skron & UplandNine"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            This part of the mixtape (tracks 5 to 11) is all about the rocky period I went
+                            through at the end of 2025 and during the first quarter of 2026.
+                        </p>
+                        <p>
+                            I spent a lot of time last year finding out who I was and becoming a much stronger
+                            and more confident person through it. Unfortunately, it also led me to realising
+                            that my partner, the person I honestly expected to spend the rest of my life with,
+                            was doing more harm than good, continually dragging me down and treating me
+                            terribly.
+                        </p>
+                        <p>
+                            This song feels like it mirrors the feeling of us gradually drifting apart, making
+                            the most of what little was left while we still had it, then having one final
+                            "hurrah" together before it all eventually fell apart.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={6}
+                        title="Emoji"
+                        artist="Pegboard Nerds"
+                        cover="/images/playlists/2026-mixtape/covers/emoji.jpg"
+                    >
+                        <p>
+                            This is a song from quite a while ago but one that became relevant to me again
+                            this year. I rediscovered it while playing osu! with a few friends, something we
+                            hadn't done properly together in quite a few years.
+                        </p>
+                        <p>
+                            I used to listen to a lot songs like this during the 2012 era of the internet back
+                            when dubstep, etc. was at is peak in popularity, including other Pegboard Nerds
+                            songs as well, so it holds quite a bit of nostalgia for me.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={7}
+                        title="My Fault (feat. Koa)"
+                        artist="Soren Ember"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            I suppose I had to include an obligatory breakup song this year given what
+                            happened between me and my ex partner, and of course it's one about my favourite
+                            pony Vinyl Scratch and Octavia getting into a fight.
+                        </p>
+                        <p>
+                            I had so many complex emotions around the whole situation, and to an extent still
+                            do, feeling like I'd made all the right choices along the way yet hurting so
+                            deeply at my core over losing someone I thought I cared about.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={8}
+                        title="Lay Down (Nowhere To Fly) [feat. Feather]"
+                        artist="replacer"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            "Lay Down" is probably my favourite song of this year. Replacer is already one of
+                            my favourite artists, but Feather's incredible vocals on this one just brings it
+                            over and above everything else.
+                        </p>
+                        <p>
+                            In the first couple months of this year I was stuck in such a rut, feeling like my
+                            entire life had been upended and dismantled with not only the breakup, but also
+                            the effects it had on my entire friendship group since we were all so deeply
+                            intwined in it.
+                        </p>
+                        <p>
+                            The person who supposedly loved me had been destroying me from the inside out for
+                            so long, clawing me down while I was trying to make things better for myself, and
+                            by the time it was over I felt so helpless and alone it was hard to see a way out
+                            of it.
+                        </p>
+                        <p>
+                            This song, for me, is all of the conflict between being held back so strongly
+                            while still wanting to push forwards and make things better, knowing now that they
+                            were never the person I thought they were and had been making things so bad for so
+                            long.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={9}
+                        title="Opal Rain (feat. theoneGalen)"
+                        artist="Jensen Stiles & namiimaa"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            "Opal Rain" represents my emergence from the rut, peeking out from the dark as a
+                            new and changed person. The self-discovery I did last year didn't ever end, it
+                            carried on and I was stronger and more determined than ever before. I found
+                            someone inside of me who I needed to set free - someone with kindness and
+                            happiness in their heart who just wanted to make the world a nicer place for the
+                            people around them.
+                        </p>
+                        <p>
+                            I decided to completely change my online identity around March because the way I
+                            represented myself didn't fit who I was anymore, so it made sense for me to change
+                            it and show my true self to the world instead, and I'm so much happier for it.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={10}
+                        title="Lavender Garden (feat. Feather)"
+                        artist="Silvery SKY"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            It's often during the worst times of my life that I find the most unexpected
+                            things blossom out of it. This time, it was rediscovering and rekindling the
+                            relationships I had with my friends which had become so strained over time. Now
+                            that I was no longer beholden to someone who was forcing me away from them, I
+                            could let my friendships truly flourish again, becoming something so much stronger
+                            than they ever were before.
+                        </p>
+                        <p>
+                            This song represents the moment I finally realised I was out on the other side,
+                            reuniting with friends who I felt I'd lost, even though they were there with me
+                            whole time. We got to rediscover each other, fresh and as new, happier people,
+                            ready to start making memories together again.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={11}
+                        title="Rainbow Kirin"
+                        artist="Foozogz"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            As things finally settled down and everything started looking up again, I was able
+                            to let my truest self be free with a newfound love for myself and plenty of
+                            friends along for the ride.
+                        </p>
+                        <p>
+                            "Rainbow Kirin" is so unapologetically happy and bright, and the vocal chops give
+                            it so much charm. I see this song as the start of a new, happier life where I'm
+                            free to be who I wanna be without fear of anything holding me back anymore.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={12}
+                        title="Good Time"
+                        artist="Fox Stevenson"
+                        cover="/images/playlists/2026-mixtape/covers/good-time.jpg"
+                    >
+                        <p>
+                            I got hooked on this song when a friend of mine included it in the DJ set he did
+                            for an online Pony Town event in August of this year.
+                        </p>
+                        <p>
+                            I love Fox Stevenson's music but hadn't listened to much of his discography at
+                            this point in time, so to have a friend inadvertently introduce me to one of his
+                            songs that I hadn't heard before, and which turned out to be one of my favourites,
+                            was awesome!
+                            <Emoticon src="/images/emoticons/turtle.svg" />
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={13}
+                        title="Another Another Realm"
+                        artist="Faulty, John Kenza & Koa"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            This is a remake of
+                            <Hyperlink href="https://www.youtube.com/watch?v=_hiv54ysKDY">
+                                one of my favourite songs
+                            </Hyperlink>
+                            from the first Ponies at Dawn album I'd ever listened to, so I was insanely hyped
+                            to hear it live for the first time during the release party!
+                        </p>
+                        <p>
+                            It took the original song and built on top of it in a way I never expected with
+                            vocals that just work so well, and of course the Pinkie Pie vocal chops in there
+                            too that make it perfect.
+                        </p>
+                        <p>
+                            Weirdly, even though this came out a few days before the new year in 2025, I feel
+                            like the moment I first listened to this song is where I draw the dividing line
+                            between 2025 and 2026 rather than New Year's Eve.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={14}
+                        title="confidence (feat. all my pony fellas)"
+                        artist="GrieferPig"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            This song was more of a silly inclusion to the mixtape to be honest, and it does
+                            just turn into nonsense towards then end, but I still love it and it's my mixtape
+                            so I can do whatever I want!
+                        </p>
+                        <p>
+                            I also think it's quite impressive they managed to fit
+                            <span style="word-break: break-all;">
+                                "pneumonoultramicroscopicsilicovolcanoconiosis"
+                            </span>
+                            into the lyrics, even if it doesn't make much sense.
+                        </p>
+                        <p>Sometimes you just need some silliness and whimsy!</p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={15}
+                        title="tomodachi life"
+                        artist="Faulty & Koa"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>This song is for all the long nights spent on Discord with my friends.</p>
+                        <p>
+                            We all pretty regularly hang out in voice chat together and either yap about
+                            random stuff, play games, or just sit quietly while we each do our own thing. It's
+                            usually my favourite part of the day, even when it's only a couple of us around,
+                            and I love that we can all chill there together whenever we want.
+                        </p>
+                        <p>
+                            Through all the ups and downs of life, I always know we'll be back online together
+                            sometime soon, and I cherish that feeling so much.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={16}
+                        title="BIRDBRAIN (with OK Glass)"
+                        artist="Jamie Paige"
+                        cover="/images/playlists/2026-mixtape/covers/birdbrain.jpg"
+                    >
+                        <p>
+                            "BIRDBRAIN" was my first proper introduction to vocaloid, thanks to one of my
+                            close friends who got me into it! I never expected to like it in all honesty but I
+                            love Jamie Paige's music so much now, plus a whole host of other artists who use
+                            vocaloid for their lyrics.
+                        </p>
+                        <p>
+                            There were so many other songs in this genre I wanted to include but just didn't
+                            have space for in the mixtape. Maybe next time!
+                        </p>
+                        <p>
+                            Also, that same friend sent me a huge list of other vocaloid songs ages ago which
+                            I still need to listen to -
+                            <em>
+                                I'm sorry I haven't finished it yet but at least I'm like a third of the way
+                                through now so I'm making progress!
+                            </em>
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={17}
+                        title="Seabell, Starshine"
+                        artist="replacer"
+                        cover="/images/playlists/2026-mixtape/covers/seabell-starshine.jpg"
+                    >
+                        <p>
+                            Another song from replacer, and one that definitely deserves more love than it's
+                            gotten in my opinion!
+                        </p>
+                        <p>
+                            I love how soft and comfy a lot of replacer's songs feel, it's like being wrapped
+                            in a warm blanket but in music form. His vocals are so gentle and the
+                            instrumentals always complement them really well.
+                        </p>
+                        <p>
+                            I especially love the final chorus of this song towards the end when the really
+                            deep bassy synth comes in. It feels like it takes over but doesn't overwhelm
+                            anything, it's just lovely.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={18}
+                        title="Decisions"
+                        artist="Andrei Castañon"
+                        cover="/images/playlists/2026-mixtape/covers/paralives.jpg"
+                    >
+                        <p>
+                            <Hyperlink href="https://www.paralives.com/">Paralives</Hyperlink> is a game I
+                            watched go from its first little tech demo, through growing and getting hugely
+                            popular during development, all the way into its early access release.
+                        </p>
+                        <p>
+                            It's a great life simulation game, but the thing I love about it most is the
+                            unexpected journey it sent me down.
+                        </p>
+                        <p>
+                            Not long after release I made a small mod called
+                            <Hyperlink href="https://steamcommunity.com/sharedfiles/filedetails/?id=3733499728">
+                                Colourful Emotions
+                            </Hyperlink>
+                            using the in-game tools, which you've probably seen on the workshop or even have
+                            installed if you play the game - at least 60,000 people at the time of writing do.
+                        </p>
+                        <p>
+                            This was the second thing I'd ever released publicly, and even though it was small
+                            and only took me an hour or so to put together, the feeling of having that many
+                            people use something I'd made was overwhelming in the best way possible.
+                        </p>
+                        <p>
+                            It was a huge step in giving me the confidence to keep making more things this
+                            year and to believe in myself that the things I make really do have value.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={19}
+                        title="Big Walk Theme (Jumping Voices)"
+                        artist="aksfx"
+                        cover="/images/playlists/2026-mixtape/covers/big-walk-theme.jpg"
+                    >
+                        <p>
+                            On its surface,
+                            <Hyperlink href="https://store.steampowered.com/app/1478500/Big_Walk/">
+                                Big Walk
+                            </Hyperlink>
+                            is a game about solving puzzles with your friends. For me though, the puzzles were
+                            the least important part of the experience.
+                        </p>
+                        <p>
+                            I spent the first half of the game just pushing through, trying to get from one
+                            puzzle to the next to the next and so on, finishing them all pretty quickly. It
+                            was only when we were nearing the end that I really understood what the game was
+                            trying to tell me.
+                        </p>
+                        <p>
+                            The game was never about solving puzzles, it was about all the moments
+                            <em>between</em> the puzzles - all the downtime when you're aimlessly wandering
+                            and getting lost, talking about whatever's on your mind while waiting for the
+                            train to pick you up, and spending time just doing nothing with your friends for
+                            hours in the wilderness.
+                        </p>
+                        <p>
+                            The final train ride together was one of the most emotional parts of the whole
+                            experience - knowing that what would become my favourite game I'd ever played with
+                            my friends was coming to an end and wishing with all of my heart that there was
+                            just <em>one more puzzle</em> for us to find, anything to keep it going just that
+                            little bit longer so it wouldn't be over so soon, then having to come to terms
+                            with the fact that it was over.
+                        </p>
+                        <p>
+                            This is the song that plays during the final ending, after everything is done and
+                            the game is over. For me it encapsulates the entire experience, solving puzzles
+                            together, enjoying time with my closest friends, and the desparation for it not to
+                            end.
+                        </p>
+                        <p>
+                            Big Walk will always have a special place in my heart and sits firmly as one of
+                            the few games which have genuinely changed my life and made me appreciate the
+                            smaller moments so much more.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={20}
+                        title="Trotting"
+                        artist="SyLv~r"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            My Little Pony has become a major part of my life over the last two years, and
+                            re-watching episodes of Friendship is Magic has helped get me through so many
+                            tough times. It's given me an escape and let me just enjoy something lighthearted
+                            for a while whenever I've need it.
+                        </p>
+                        <p>
+                            The show and the community surrounding it have made such a positive impact on my
+                            life and this song matches the carefree feeling I have with it of just enjoying
+                            the cartoon horses and their antics.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={21}
+                        title="Isn't She Lovely"
+                        artist="Stevie Wonder"
+                        cover="/images/playlists/2026-mixtape/covers/isnt-she-lovely.jpg"
+                    >
+                        <p>
+                            I'll be honest, this one is here because of The Amazing Digital Circus, but it's
+                            mainly because of what I now associate it with.
+                        </p>
+                        <p>
+                            The whole experience of watching the final episode at the cinema was amazing and I
+                            was so happy I got to do it, but being able to do that with all of my closest
+                            friends was what made it perfect - that's what cemented this song a spot on my
+                            mixtape this year.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={22}
+                        title="Umbrella Beach"
+                        artist="Owl City"
+                        cover="/images/playlists/2026-mixtape/covers/umbrella-beach.jpg"
+                    >
+                        <p>
+                            This is another song I found because of osu! many years ago, and I'll always
+                            associate it with the times I played that game with my friends.
+                        </p>
+                        <p>
+                            It's a reminder that my home will always be with my friends and the people who
+                            care about me.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={23}
+                        title="Brony Heaven (feat. Brittney Ackerman)"
+                        artist="John Kenza"
+                        cover="/images/playlists/2026-mixtape/covers/respite.jpg"
+                    >
+                        <p>
+                            I've lost a lot of things and a lot of people I've cared about in recent years,
+                            and the MLP fandom definitely has too.
+                        </p>
+                        <p>
+                            This song never fails to make me break down in tears and always hurts so much to
+                            listen to. It hits right where I'm most vulnerable, because the thought of losing
+                            the people closest to me or being the one passing on scares me so much, and I know
+                            it's inevitable that someday I'll be forced to deal with all of that.
+                        </p>
+                        <p>
+                            It almost feels like a brief look into my future at the end of my life, whenever
+                            that happens to be, laying there with a pony plushie in my arms for one final time
+                            surrounded by the people who love me and no doubt looking back on everything the
+                            fandom's done for me and the wonderful experiences I've had along the way.
+                        </p>
+                        <p>
+                            To be honest it's probably not a song many other people would relate to as much as
+                            I do, and a lot of people would just cringe listening to it, but it hits very
+                            close to home for me and that's why I find it so special.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={24}
+                        title="Foothold 2026"
+                        artist="Maddie Tourmaline"
+                        cover="/images/playlists/2026-mixtape/covers/foothold.jpg"
+                    >
+                        <p>
+                            All things come to an end eventually. For many the journey is already over, but
+                            for us, there's still so much out there just waiting to be experienced.
+                        </p>
+                        <p>
+                            Learn to love yourself for who you are and show it to the world. Find the new
+                            friends you haven't met yet and cherish those people who care about you most, and
+                            experience it all together.
+                        </p>
+                        <p>I don't think I could've ended the mixtape on a more perfect song than this.</p>
+                    </TrackListEntry>
+                </div>
+            </Flow>
+        </Paper>
+
+        <Paper>
+            <Flow>
+                <p>
+                    ...And that's the end of <strong>Side A</strong>!
+                </p>
+                <p>
+                    If this is where you're leaving me for now, thank you. I wrote a little parting message in
+                    the <Hyperlink href="#epilogue">epilogue</Hyperlink> if you'd like to read it before you
+                    go.
+                </p>
+                <p>
+                    Otherwise, if you'd like to stay with me a little while longer, you're welcome to flip
+                    over the cassette and hit play on <strong>Side B</strong>!
+                </p>
+            </Flow>
+        </Paper>
+
+        <Paper>
+            <PaperTitle el="h2" title="Side B" />
+            <Flow>
+                <div class="info">
+                    <img
+                        src="/images/playlists/2026-mixtape/cover-b-side.jpg"
+                        alt=""
+                        class="cover-image"
+                        data-lightbox=""
+                    />
+                    <div class="details">
+                        <table>
+                            <tr>
+                                <th>Tracks</th>
+                                <td>14</td>
+                            </tr>
+                            <tr>
+                                <th>Duration</th>
+                                <td>52 mins</td>
+                            </tr>
+                            <tr>
+                                <th>Released</th>
+                                <td>
+                                    <time datetime="2026-12-19">19th December 2026</time>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="links">
+                            <ArrowButton
+                                href="https://www.youtube.com/playlist?list=PLGxUEct3MPbk"
+                                direction="none"
+                            >
+                                Listen on YouTube
+                            </ArrowButton>
+                        </div>
+                    </div>
+                </div>
+                <div class="track-list">
+                    <TrackListEntry
+                        number={1}
+                        title="Parallel Lines (feat. KawaiiSavage)"
+                        artist="Cloudscapes"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            I actually got to hear this song a little while before it released publicly, but
+                            it didn't start to resonate with me until much more recently.
+                        </p>
+                        <p>
+                            This would've slotted into Side A somewhere between tracks 7 to 10, but there
+                            ended up being other songs that worked better for telling the story. It's still
+                            very relevant to me and everything that went on with my ex partner though, so
+                            being the opener for Side B feels like a good compromise.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={2}
+                        title="Garden of Hopes and Dreams"
+                        artist="Toby Fox"
+                        cover="/images/playlists/2026-mixtape/covers/deltarune-chapter-5.jpg"
+                    >
+                        <blockquote>Leaf it to me!</blockquote>
+                        <p>
+                            This is the first of two songs from Deltarune Chapter 5 that I wanted to include
+                            in the mixtape this year.
+                        </p>
+                        <p>
+                            I love this game so much, and now I've unlocked
+                            <Hyperlink href="https://www.youtube.com/watch?v=mo0vqT84N4I">
+                                most of Flowery's voice lines
+                            </Hyperlink>
+                            as vocal stims that I frequently parrot back to my friends on voice chat whether
+                            they like it or not!
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={3}
+                        title="Mail It In"
+                        artist="4EverfreeBrony"
+                        cover="/images/playlists/2026-mixtape/covers/mail-it-in.jpg"
+                    >
+                        <p>
+                            I'm so annoyed I couldn't find a good spot for this song on Side A of the mixtape
+                            because this was a newfound favourite of mine, even making it into my
+                            <Hyperlink href="/playlists/starter-kit">Starter Kit</Hyperlink> playlist not long
+                            after I first listened to it.
+                        </p>
+                        <p>
+                            It's just a song about everyone's favourite mail pony, Derpy - what's not to love!
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={4}
+                        title="Cure"
+                        artist="Twilike Wonder & SpinScissor"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            This song has such "Owl City" vibes to it, and I absolutely love the vocal chops
+                            that were used in it! I listened to this one quite a lot when it came out and it
+                            sits in quite a few of my other playlists too, so I definitely wanted to feature
+                            it here.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={5}
+                        title="Crosswired (feat. SaxN3ko)"
+                        artist="Maerstrom"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            This is another song I originally earmarked for Side A but had to move, it
+                            would've been track 11 where "Rainbow Kirin" now is.
+                        </p>
+                        <p>
+                            I was quite surprised to see this one near the top of my list for most listened to
+                            songs of the year, I didn't realise just how many times I had it on repeat!
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={6}
+                        title="Running Sky"
+                        artist="Toby Fox"
+                        cover="/images/playlists/2026-mixtape/covers/deltarune-chapter-5.jpg"
+                    >
+                        <p>
+                            More Deltarune!!! I don't know how Toby Fox does it,
+                            <em>all of the songs in this chapter are so freaking good!</em>
+                        </p>
+                        <p>
+                            I remember playing through Chapter 5 and getting to the part where this song plays
+                            and genuinely getting chills because I immediately knew I was gonna love it.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={7}
+                        title="Dandelion's Dream"
+                        artist="Silvery SKY & Coco Tundra"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            I seem to have quite an eclectic taste in music, and "Dandelion's Dream" is the
+                            epitome of that for this year's mixtape.
+                        </p>
+                        <p>
+                            I have a real soft spot for songs that do weird, different things, and it's nice
+                            to have something like that that's so intricate yet calm and chilled out at the
+                            same time.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={8}
+                        title="The World Becomes Flesh"
+                        artist="Boards of Canada"
+                        cover="/images/playlists/2026-mixtape/covers/inferno.jpg"
+                    >
+                        <p>
+                            Of course this song is here because of the Backrooms film, but the film isn't the
+                            reason I wanted to include it - it was just how I got introduced to it.
+                        </p>
+                        <p>
+                            I don't know what the genre of this song is (I'm notoriously bad with genres), but
+                            I need more music like this in my library! It's weird, and it's complex, and the
+                            vocal chops tickle my brain in a way that few other songs do.
+                        </p>
+                        <p>
+                            <em>
+                                (I'm such a sucker for vocal chops like this, but you can probably tell that
+                                by now)
+                            </em>
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={9}
+                        title="Winter Menu Theme"
+                        artist="Voices of the Void"
+                        cover="/images/playlists/2026-mixtape/covers/votv.jpg"
+                    >
+                        <p>
+                            <Hyperlink href="https://mrdrnose.itch.io/votv">Voices of the Void</Hyperlink> is
+                            probably the only horror game that genuinely makes me feel paranoid and gives me
+                            consistently good scares, yet most of the gameplay is sitting behind a desk
+                            collecting signals and gradually cleaning up the base.
+                        </p>
+                        <p>
+                            I started playing this in January while the Christmas event was still going, so
+                            this is the music I most associate with the game even though it's not its actual
+                            theme, just a festive remix of it, but it's so good that I'll often sit on the
+                            main menu and just listen for a while before starting to play.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={10}
+                        title="In Good Time"
+                        artist="Meltt"
+                        cover="/images/playlists/2026-mixtape/covers/in-good-time.jpg"
+                    >
+                        <p>
+                            In an alternate universe, this would've been the end of Side A. I'd planned for it
+                            to be the finale since very early on in the year (since I've been working on this
+                            mixtape throughout the entirety of 2026), but over time it just didn't feel like
+                            the
+                            <em>right</em> way for me to end it anymore.
+                        </p>
+                        <p>It's still an excellent song though, and this whole album is really good.</p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={11}
+                        title="YAS!"
+                        artist="Fox Stevenson"
+                        cover="/images/playlists/2026-mixtape/covers/yas.jpg"
+                    >
+                        <p>
+                            Remember in Side A when I mentioned being introduced to a Fox Stevenson song
+                            through a friend's DJ set? Well, there were actually two songs it happened with in
+                            that set, and this is the other one!
+                        </p>
+                        <p>
+                            I had technically heard it before then because I listened to "Sunk Cost Fallacy"
+                            when it came out, but I never really gave it the credit it deserved until I heard
+                            it again in his set.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={12}
+                        title="Where We Belong"
+                        artist="Turquoise Splash & John Kenza"
+                        cover="/images/playlists/2026-mixtape/covers/fusion.jpg"
+                    >
+                        <p>
+                            This was an amazing finale for Ponies at Dawn: Fusion and I originally wanted to
+                            include it on Side A, but I decided to move things around and it unfortunately
+                            didn't end up fitting very well.
+                        </p>
+                        <p>
+                            It absolutely deserves its spot here though, it feels like a celebration of the
+                            MLP fandom and everything it's become, even though it's been over half a decade
+                            since the show finished and a long time since the supposed "golden era" of the
+                            fandom.
+                        </p>
+                        <p>
+                            As someone who properly joined the fandom more recently in 2024, the song holds
+                            the same energy as I feel towards the community now, with plenty of wonderful,
+                            kind, and dedicated people all sharing a love of colourful cartoon ponies
+                            together.
+                        </p>
+                        <p>
+                            It's a fandom I'm proud to be part of and it feels like my home, and that's
+                            something I'll always celebrate.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={13}
+                        title="Peace Be Still"
+                        artist="Maddie Tourmaline"
+                        cover="/images/playlists/2026-mixtape/covers/to-the-stars.jpg"
+                    >
+                        <p>
+                            With all the craziness going on, it's always worth remembering to take things easy
+                            and be gentle on yourself when you need it.
+                        </p>
+                        <p>
+                            I have a habit of ending my playlists with something super high energy or
+                            emotional, but I wanna buck that trend this time. I think we should just relax and
+                            enjoy our time together while we have it.
+                        </p>
+                    </TrackListEntry>
+                    <TrackListEntry
+                        number={14}
+                        title="Grand Waltz Brillante (piano solo)"
+                        artist="Wandering Artist"
+                        cover="/images/playlists/2026-mixtape/covers/grand-waltz-brillante.jpg"
+                    >
+                        <p>
+                            Here it is, the final song of the playlist. I added this one as a callback to{" "}
+                            <Hyperlink href="https://www.youtube.com/watch?v=BjyWsvX4Kw4">
+                                "At The End Of The Day"
+                            </Hyperlink>
+                            , which I included as the finale of
+                            <Hyperlink href="/playlists/2025-mixtape">last year's mixtape</Hyperlink> - a song
+                            I find to be full of sadness but with some hope still pushing through. This song
+                            feels like a resolution to that, a gentle and relaxed ending that says "despite
+                            everything, it's all turned out okay."
+                        </p>
+                        <p>
+                            I think this song has a lot more personal meaning to me than anything, being like
+                            the ending of a long chapter of my life that's finally come to a close.
+                        </p>
+                        <p>The only question left is where I'll go next...</p>
+                        <p>...but I suppose we'll discover that together &hearts;</p>
+                    </TrackListEntry>
+                </div>
+            </Flow>
+        </Paper>
+        <Paper>
+            <PaperTitle el="h2" title="Epilogue" />
+            <Flow>
+                <p>
+                    Hey! I really hope you enjoyed listening to my mixtape this year. I love making these so
+                    much and it's become such a fun tradition for me now, one I want to carry on long into the
+                    future.
+                </p>
+                <p>
+                    I hope this inspires you to make something for yourself, be it a playlist like this or
+                    something completely different. It doesn't have to be "good", don't worry about it being
+                    "too cringe", just let your true self shine through and be proud of what you make.
+                </p>
+                <p>
+                    Music has always been important to me for capturing moments and feelings that I wouldn't
+                    be able to in any other way, and in an age where we seem to be losing sight of what
+                    creativity really means I think it's more important than ever to celebrate the things that
+                    make us all human.
+                </p>
+                <p>
+                    Make a world that you want to live in and fill it with as much hope, creativity, and
+                    kindness as you'd like - even if that world is just for you and a small handful of
+                    friends.
+                </p>
+                <p>
+                    Thank you for being with me on this small part of my journey. It's been a wild ride so far
+                    and I can't wait to find out what comes next.
+                </p>
+                <p>
+                    <b>&ndash; Paperbark &hearts;</b>
+                </p>
+            </Flow>
+        </Paper>
+        <div class="reactions-container">
+            <StickyNote color="yellow">
+                <Flow>
+                    <div class="reactions">
+                        <Reactions settings={{ theme: "outline", theme_color: "rgb(0, 0, 0)" }} iid="37318" />
+                    </div>
+                </Flow>
+            </StickyNote>
+        </div>
+    </Fragment>
+</ContentPage>
+
+<style lang="scss">
+    .playlist-hero {
+        display: flex;
+        flex-direction: column;
+
+        .covers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            container-type: inline-size;
+            width: 100%;
+
+            padding: 3cqw 0;
+
+            img {
+                width: 100%;
+
+                border: 1.5cqw solid white;
+
+                box-shadow: var(--shadow-large);
+
+                &:nth-child(1) {
+                    rotate: -5deg;
+                    translate: 5cqw 0;
+                    z-index: 1;
+                }
+
+                &:nth-child(2) {
+                    rotate: 5deg;
+                    translate: -5cqw 0;
+                    scale: 90%;
+                }
+            }
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+
+            gap: 1rem;
+        }
+    }
+
+    .info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+
+        gap: 1rem;
+
+        .cover-image {
+            width: 100%;
+            max-width: 25rem;
+            border-radius: 0.33rem;
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        table th {
+            text-align: right;
+            padding-right: 0.5rem;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        @container (width < 570px) {
+            grid-template-columns: 1fr;
+            justify-items: center;
+        }
+    }
+
+    .dedication {
+        font-size: 1em;
+        text-align: center;
+        padding: 1rem 1.25rem;
+
+        > .title {
+            font-size: 2em;
+            font-weight: var(--font-semibold);
+            line-height: 1;
+
+            margin-bottom: 1.25rem;
+        }
+    }
+
+    .in-loving-memory {
+        display: flex;
+        flex-direction: column;
+
+        padding: 1rem 1.25rem;
+
+        text-align: center;
+
+        > .title {
+            font-size: 2em;
+            font-weight: var(--font-semibold);
+            line-height: 1;
+
+            margin-bottom: 1.25rem;
+        }
+
+        > .image {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            margin-bottom: 1rem;
+        }
+
+        > .name {
+            font-size: 2.2em;
+            font-weight: var(--font-bold);
+            line-height: 1.2;
+        }
+
+        > .date {
+            font-size: 1.25em;
+            font-weight: var(--font-medium);
+            line-height: 1.2;
+        }
+    }
+
+    .track-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .reactions-container {
+        min-width: 10rem;
+        max-width: 18.5rem;
+        align-self: center;
+
+        text-align: center;
+    }
+
+    .reactions {
+        --flow-gap: 0.25rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+</style>

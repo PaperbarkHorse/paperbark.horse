@@ -43,9 +43,11 @@ let { title } = Astro.props;
                     </NavBlock>
                 )}
                 {Astro.slots.has("contents") && (
-                    <NavBlock>
-                        <slot name="contents" />
-                    </NavBlock>
+                    <div class="sticky-container">
+                        <NavBlock>
+                            <slot name="contents" />
+                        </NavBlock>
+                    </div>
                 )}
             </div>
             <main class="main" id="main" tabindex="-1">
@@ -69,7 +71,6 @@ let { title } = Astro.props;
 
         display: grid;
         grid-template-columns: 12rem 3fr;
-        align-items: start;
 
         padding: 0.5rem;
         margin-bottom: 10rem;
@@ -81,10 +82,17 @@ let { title } = Astro.props;
     }
 
     .navigation {
+        position: relative;
+
         display: flex;
         flex-direction: column;
 
         gap: 1rem;
+
+        .sticky-container {
+            position: sticky;
+            top: 0.75rem;
+        }
     }
 
     .main {

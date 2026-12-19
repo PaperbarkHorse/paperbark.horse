@@ -1,0 +1,87 @@
+---
+interface Props {
+    number: number;
+    title: string;
+    artist: string;
+    cover: string;
+}
+
+const { number, title, artist, cover } = Astro.props;
+---
+
+<div class="list-entry">
+    <div class="track">
+        <div class="number">{number.toString().padStart(2, "0")}.</div>
+        <img src={cover} alt="" class="cover-image" />
+        <div class="details">
+            <div class="title">{title}</div>
+            <div class="artist">{artist}</div>
+        </div>
+    </div>
+    {Astro.slots["default"] && (
+        <div class="commentary flow">
+            <slot />
+        </div>
+    )}
+</div>
+
+<style lang="scss">
+    .list-entry {
+        display: flex;
+        flex-direction: column;
+
+        padding: 1rem 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.2);
+
+        &:last-child {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .number {
+            width: 2.2ch;
+
+            margin-right: 0.25rem;
+
+            font-size: 1.1rem;
+            font-weight: var(--font-bold);
+            line-height: 1;
+            text-align: right;
+
+            color: color-mix(in oklch, var(--text-black) 30%, var(--paper-white));
+        }
+
+        .track {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+
+            gap: 0.5rem;
+
+            .details {
+                display: flex;
+                flex-direction: column;
+
+                line-height: 1.33;
+            }
+
+            .cover-image {
+                width: 3rem;
+                aspect-ratio: 1;
+                border-radius: 0.25rem;
+            }
+
+            .title {
+                font-weight: var(--font-bold);
+            }
+
+            .artist {
+                font-weight: var(--font-medium);
+            }
+        }
+
+        .commentary {
+            margin-top: 1.2rem;
+            margin-bottom: 0;
+        }
+    }
+</style>
