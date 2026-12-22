@@ -147,8 +147,6 @@
     }
 
     function onKeyDown(event: KeyboardEvent) {
-        console.log(event.key);
-
         if (showing) {
             if (event.key === "Escape") {
                 close();
