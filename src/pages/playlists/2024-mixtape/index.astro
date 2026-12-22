@@ -1,0 +1,288 @@
+---
+import Paper from "$components/containers/Paper.astro";
+import PaperTitle from "$components/elements/text/PaperTitle.astro";
+import NavSection from "$components/navigation/NavSection.astro";
+import NavItem from "$components/navigation/NavItem.astro";
+import ContentPage from "$layouts/ContentPage.astro";
+import ArrowButton from "$components/elements/buttons/ArrowButton.astro";
+import Flow from "$components/elements/text/Flow.astro";
+import Hyperlink from "$components/elements/text/Hyperlink.astro";
+import Reactions from "$components/elements/Reactions.astro";
+---
+
+<ContentPage title="2024 Mixtape">
+    <Fragment slot="head">
+        <meta property="og:title" content="2024 Mixtape" />
+        <meta property="og:description" content="A collection of my favourite songs from 2024." />
+        <meta property="og:image" content={new URL("/images/playlists/2024-mixtape.jpg", Astro.url)} />
+        <meta property="og:url" content={Astro.url} />
+        <meta property="og:type" content="music.playlist" />
+        <meta property="music:creator" content={new URL("/", Astro.url)} />
+    </Fragment>
+
+    <Fragment slot="navigation">
+        <NavSection name="Navigation">
+            <NavItem name="Home" href="/" />
+            <NavItem name="Playlists" href="/playlists" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="contents">
+        <NavSection name="On This Page">
+            <NavItem name="2024 Mixtape" href="#2024-mixtape" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="main">
+        <Paper>
+            <PaperTitle el="h1" title="2024 Mixtape" />
+            <Flow>
+                <div class="info">
+                    <img
+                        src="/images/playlists/2024-mixtape.jpg"
+                        alt=""
+                        class="cover-image"
+                        data-lightbox=""
+                    />
+                    <div class="details">
+                        <table>
+                            <tr>
+                                <th>Tracks</th>
+                                <td>22</td>
+                            </tr>
+                            <tr>
+                                <th>Duration</th>
+                                <td>1hr 15mins</td>
+                            </tr>
+                            <tr>
+                                <th>Created</th>
+                                <td>
+                                    <time datetime="2024-12-31">31 December 2024</time>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="links">
+                            <ArrowButton
+                                href="https://www.youtube.com/playlist?list=PL8y8Ix0Lvt5rwx8wm4lMZ8gkPSaPIbbMh"
+                                external={true}
+                                direction="none"
+                            >
+                                Listen on YouTube
+                            </ArrowButton>
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    This is a collection of my favourite songs from 2024, the second of my annual "mixtape"
+                    playlists.
+                </p>
+                <p>
+                    <strong>Note:</strong> this mixtape was made
+                    <Hyperlink href="/post/my-name-has-changed">
+                        before I changed my name to Paperbark
+                    </Hyperlink>
+                    , hence why it's called "Quasar's Mixtape".
+                </p>
+                <ol class="track-list">
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Timber Hearth</span>
+                            <span class="artist">Andrew Prahlow</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Reverse</span>
+                            <span class="artist">Caravan Palace</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">stupid horse</span>
+                            <span class="artist">100 gecs</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Make A Wish</span>
+                            <span class="artist">Sim Gretina</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Tavi and Scratch (A Tropical Octav3)</span>
+                            <span class="artist">Coconeru &amp; Steven, A.D.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Creature City</span>
+                            <span class="artist">Vylet Pony</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Brohoof</span>
+                            <span class="artist">Vylet Pony</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Pinkie's Present</span>
+                            <span class="artist">Daniel Ingram</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Scapeghosts (ft. Foozogz &amp; PrinceWhateverer)</span>
+                            <span class="artist">Vylet Pony</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Lights Out Ponyville</span>
+                            <span class="artist">John Kenza &amp; PrinceWhateverer</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Campfire Feast</span>
+                            <span class="artist">Silvery SKY</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Don't Mine At Night</span>
+                            <span class="artist">ShadyVox</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">We'll Make Our Mark</span>
+                            <span class="artist">Daniel Ingram</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">What Are You Waiting For (Instrumental)</span>
+                            <span class="artist">My Little Cheap Dictaphone</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Infotain Me</span>
+                            <span class="artist">Ochre</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">You're Safe Here</span>
+                            <span class="artist">Demensa</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Credits</span>
+                            <span class="artist">The Jackbox Survey Scramble</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Blossoms</span>
+                            <span class="artist">Meltt</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Panettone</span>
+                            <span class="artist">Wandering Artist</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Just Let Go (feat. PegasYs)</span>
+                            <span class="artist">Soren Ember</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Into The Wilds (Reveal Trailer)</span>
+                            <span class="artist">Andrew Prahlow</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">EEE YUP</span>
+                            <span class="artist">Makaryo</span>
+                        </div>
+                    </li>
+                </ol>
+            </Flow>
+        </Paper>
+    </Fragment>
+</ContentPage>
+
+<style lang="scss">
+    .info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+
+        gap: 1rem;
+
+        .cover-image {
+            width: 100%;
+            max-width: 25rem;
+            border-radius: 0.33rem;
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        table th {
+            text-align: right;
+            padding-right: 0.5rem;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        @container (width < 570px) {
+            grid-template-columns: 1fr;
+            justify-items: center;
+        }
+    }
+
+    .track-list {
+        --flow-gap: 2em;
+
+        list-style: decimal;
+        padding-left: 1rem;
+
+        li:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+
+        .track-entry {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+
+            .title {
+                font-weight: var(--font-bold);
+            }
+
+            .title,
+            .artist {
+                line-height: 1.2;
+            }
+        }
+    }
+</style>

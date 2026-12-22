@@ -1,0 +1,306 @@
+---
+import Paper from "$components/containers/Paper.astro";
+import PaperTitle from "$components/elements/text/PaperTitle.astro";
+import NavSection from "$components/navigation/NavSection.astro";
+import NavItem from "$components/navigation/NavItem.astro";
+import ContentPage from "$layouts/ContentPage.astro";
+import ArrowButton from "$components/elements/buttons/ArrowButton.astro";
+import Flow from "$components/elements/text/Flow.astro";
+import Hyperlink from "$components/elements/text/Hyperlink.astro";
+import Reactions from "$components/elements/Reactions.astro";
+---
+
+<ContentPage title="2023 Mixtape">
+    <Fragment slot="head">
+        <meta property="og:title" content="2023 Mixtape" />
+        <meta property="og:description" content="A collection of my favourite songs from 2023." />
+        <meta property="og:image" content={new URL("/images/playlists/2023-mixtape.jpg", Astro.url)} />
+        <meta property="og:url" content={Astro.url} />
+        <meta property="og:type" content="music.playlist" />
+        <meta property="music:creator" content={new URL("/", Astro.url)} />
+    </Fragment>
+
+    <Fragment slot="navigation">
+        <NavSection name="Navigation">
+            <NavItem name="Home" href="/" />
+            <NavItem name="Playlists" href="/playlists" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="contents">
+        <NavSection name="On This Page">
+            <NavItem name="2023 Mixtape" href="#2023-mixtape" />
+        </NavSection>
+    </Fragment>
+
+    <Fragment slot="main">
+        <Paper>
+            <PaperTitle el="h1" title="2023 Mixtape" />
+            <Flow>
+                <div class="info">
+                    <img
+                        src="/images/playlists/2023-mixtape.jpg"
+                        alt=""
+                        class="cover-image"
+                        data-lightbox=""
+                    />
+                    <div class="details">
+                        <table>
+                            <tr>
+                                <th>Tracks</th>
+                                <td>25</td>
+                            </tr>
+                            <tr>
+                                <th>Duration</th>
+                                <td>1hr 46mins</td>
+                            </tr>
+                            <tr>
+                                <th>Created</th>
+                                <td>
+                                    <time datetime="2023-12-31">31 December 2023</time>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="links">
+                            <ArrowButton
+                                href="https://www.youtube.com/playlist?list=PL8y8Ix0Lvt5qyPfOTuxcyoAMhZAKekaCq"
+                                external={true}
+                                direction="none"
+                            >
+                                Listen on YouTube
+                            </ArrowButton>
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    This is a collection of my favourite songs from 2023, the first of my annual "mixtape"
+                    playlists.
+                </p>
+                <p>
+                    <strong>Note:</strong> this mixtape was made
+                    <Hyperlink href="/post/my-name-has-changed">
+                        before I changed my name to Paperbark
+                    </Hyperlink>
+                    , hence why it's called "Quasar's Mixtape".
+                </p>
+                <ol class="track-list">
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Blackest Luxury Car</span>
+                            <span class="artist">Rhythm Doctor</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Lucky Break</span>
+                            <span class="artist">celesti whispers</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Dreams Don't Stop</span>
+                            <span class="artist">fizzd feat. Mardy Leith</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">A Dance of Freeze and Burn</span>
+                            <span class="artist">celesti whispers</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Bomb-Sniffing Pomeranian</span>
+                            <span class="artist">Rhythm Doctor</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Dodo Re Mi</span>
+                            <span class="artist">Dodo Re Mi</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Street Sweeper</span>
+                            <span class="artist">SimCity 4 Soundtrack</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Peachy Keen - from Hey Friendship</span>
+                            <span class="artist">Jason Orbaum</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Smart</span>
+                            <span class="artist">Jason Orbaum</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Grip on the News</span>
+                            <span class="artist">Jason Orbaum</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">A Familiar Room</span>
+                            <span class="artist">Aaron Cherof</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Shared Buffer Memory</span>
+                            <span class="artist">tiasu</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Among the Stars</span>
+                            <span class="artist">Spore</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Solidarity (In This Together)</span>
+                            <span class="artist">PrinceWhateverer</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Make A Wish</span>
+                            <span class="artist">Sim Gretina</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Crystal Fair</span>
+                            <span class="artist">Sim Gretina</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">I'm Fluttershy</span>
+                            <span class="artist">Fire of Friendship</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Reverse</span>
+                            <span class="artist">Caravan Palace</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">It's Bugsnax!</span>
+                            <span class="artist">Kero Kero Bonito</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Dancing Queen</span>
+                            <span class="artist">ABBA</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Shy Away</span>
+                            <span class="artist">twenty one pilots</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Love Again</span>
+                            <span class="artist">Meltt</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Back to You</span>
+                            <span class="artist">WRLD, Keepsake &amp; Laszlo</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Till It's Over</span>
+                            <span class="artist">Tristam</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="track-entry">
+                            <span class="title">Rainbow Road</span>
+                            <span class="artist">nanobii</span>
+                        </div>
+                    </li>
+                </ol>
+            </Flow>
+        </Paper>
+    </Fragment>
+</ContentPage>
+
+<style lang="scss">
+    .info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+
+        gap: 1rem;
+
+        .cover-image {
+            width: 100%;
+            max-width: 25rem;
+            border-radius: 0.33rem;
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        table th {
+            text-align: right;
+            padding-right: 0.5rem;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        @container (width < 570px) {
+            grid-template-columns: 1fr;
+            justify-items: center;
+        }
+    }
+
+    .track-list {
+        --flow-gap: 2em;
+
+        list-style: decimal;
+        padding-left: 1rem;
+
+        li:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+
+        .track-entry {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+
+            .title {
+                font-weight: var(--font-bold);
+            }
+
+            .title,
+            .artist {
+                line-height: 1.2;
+            }
+        }
+    }
+</style>
